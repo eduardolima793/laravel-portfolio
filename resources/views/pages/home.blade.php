@@ -1,5 +1,4 @@
-@php($profile=App\Models\ProfileSetting::firstOrFail())
-<x-layout>
+<x-layout :profile="$profile">
 <section class="hero engineering-hero">
 <div class="lead">
 <div class="location">{{ $profile->display_name }} · {{ $profile->text('location') }}</div>

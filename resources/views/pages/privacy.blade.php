@@ -1,4 +1,4 @@
-<x-layout><article class="reading"><h1>{{ __('site.privacy') }}</h1>
+<x-layout :profile="$profile"><article class="reading"><h1>{{ __('site.privacy') }}</h1>
 <div class="prose">
 @if(app()->isLocale('pt'))
 <h2>Mensagens</h2><p>Eduardo Lima usa o nome, o email, o assunto opcional e a mensagem para responder ao seu contacto. O site guarda estes dados, a data de leitura desta informação e o estado da notificação numa base de dados de acesso restrito. Evite enviar dados sensíveis.</p>

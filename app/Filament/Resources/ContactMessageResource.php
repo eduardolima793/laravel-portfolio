@@ -37,7 +37,22 @@ class ContactMessageResource extends Resource
             TextColumn::make('notification_status')->sortable(),
             TextColumn::make('created_at')->sortable(),
             TextColumn::make('read_at')->sortable(),
-        ])->filters([TernaryFilter::make('read_at')->nullable()])->recordActions([ViewAction::make()->schema([TextEntry::make('name'), TextEntry::make('email'), TextEntry::make('subject'), TextEntry::make('message')->columnSpanFull(), TextEntry::make('privacy_ack_at'), TextEntry::make('notified_at')])->before(fn (ContactMessage $record) => $record->update(['read_at' => $record->read_at ?? now()])), Action::make('retry')->requiresConfirmation()->visible(fn (ContactMessage $record): bool => app()->isProduction() && config('mail.contact_recipient') && config('mail.default') === 'smtp' && in_array($record->notification_status, ['disabled', 'failed'], true))->action(fn (ContactMessage $record) => app(NotifyContact::class)->send($record)), DeleteAction::make()])->defaultSort('created_at', 'desc');
+        ])->filters([
+            TernaryFilter::make('read_at')->nullable(),
+        ])->recordActions([
+            ViewAction::make()->schema([
+                TextEntry::make('name'),
+                TextEntry::make('email'),
+                TextEntry::make('subject'),
+                TextEntry::make('message')->columnSpanFull(),
+                TextEntry::make('privacy_ack_at'),
+                TextEntry::make('notified_at'),
+            ])->before(fn (ContactMessage $record) => $record->update(['read_at' => $record->read_at ?? now()])),
+            Action::make('retry')->requiresConfirmation()
+                ->visible(fn (ContactMessage $record, NotifyContact $notify): bool => $notify->canRetry($record))
+                ->action(fn (ContactMessage $record, NotifyContact $notify) => $notify->send($record)),
+            DeleteAction::make(),
+        ])->defaultSort('created_at', 'desc');
     }
 
     public static function getPages(): array

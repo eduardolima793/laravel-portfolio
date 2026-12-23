@@ -1,9 +1,8 @@
-@props(['item'=>null,'availableLocales'=>null])
+@props(['profile','item'=>null,'availableLocales'=>null])
 @php
 $locale=app()->getLocale();
 $localeTags=config('app.site_locales');
 $availableLocales??=array_keys($localeTags);
-$profile=App\Models\ProfileSetting::firstOrFail();
 $name=request()->route()->getName();
 $current=$name==='article'?'journal':($name==='project'?'projects':$name);
 $links=['about','experience','projects','journal','contact'];

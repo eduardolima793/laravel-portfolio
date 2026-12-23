@@ -3,24 +3,23 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ContactRequest;
-use App\Models\ContactMessage;
-use App\Services\NotifyContact;
+use App\Services\SubmitContactMessage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
 class ContactController extends Controller
 {
-    public function __invoke(ContactRequest $request, NotifyContact $notify): RedirectResponse
+    public function __invoke(ContactRequest $request, SubmitContactMessage $submit): RedirectResponse
     {
+        $data = $request->safe()->only(['name', 'email', 'subject', 'message']);
         try {
-            $message = ContactMessage::create($request->safe()->only(['name', 'email', 'subject', 'message']) + ['privacy_ack_at' => now()]);
+            $submit->handle($data);
         } catch (Throwable) {
             Log::warning('Contact persistence failed');
 
-            return back()->withInput($request->safe()->only(['name', 'email', 'subject', 'message']))->withErrors(['submission' => __('site.error')]);
+            return back()->withInput($data)->withErrors(['submission' => __('site.error')]);
         }
-        $notify->send($message);
 
         return to_route('contact', app()->getLocale())->with('received', true);
     }

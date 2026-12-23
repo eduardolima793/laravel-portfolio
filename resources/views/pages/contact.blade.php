@@ -1,4 +1,4 @@
-<x-layout>
+<x-layout :profile="$profile">
 <section class="split contact">
 <div><h1>{{ __('site.contact') }}</h1><p>{{ __('site.form') }}</p></div>
 <form method="POST" action="{{ route('submit',app()->getLocale()) }}">

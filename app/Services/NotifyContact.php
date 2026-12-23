@@ -4,22 +4,33 @@ namespace App\Services;
 
 use App\Mail\ContactReceived;
 use App\Models\ContactMessage;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Throwable;
 
 class NotifyContact
 {
+    private const RETRYABLE_STATUSES = ['disabled', 'failed'];
+
+    public function canRetry(ContactMessage $message): bool
+    {
+        return app()->isProduction()
+            && config('mail.default') === 'smtp'
+            && filled(config('mail.contact_recipient'))
+            && in_array($message->notification_status, self::RETRYABLE_STATUSES, true);
+    }
+
     public function send(ContactMessage $message): void
     {
         try {
             $recipient = config('mail.contact_recipient');
             if (! $recipient || (! app()->runningUnitTests() && (! app()->isProduction() || config('mail.default') !== 'smtp'))) {
-                $message->update(['notification_status' => 'disabled']);
+                $this->attemptable($message)->update(['notification_status' => 'disabled']);
 
                 return;
             }
-            $claimed = ContactMessage::whereKey($message->id)->whereIn('notification_status', ['failed', 'disabled', 'pending'])->update(['notification_status' => 'sending']);
+            $claimed = $this->attemptable($message)->update(['notification_status' => 'sending']);
             if (! $claimed) {
                 return;
             }
@@ -35,5 +46,12 @@ class NotifyContact
         } catch (Throwable) {
             Log::warning('Unable to update contact notification state');
         }
+    }
+
+    /** @return Builder<ContactMessage> */
+    private function attemptable(ContactMessage $message): Builder
+    {
+        return ContactMessage::whereKey($message->getKey())
+            ->whereIn('notification_status', ['pending', ...self::RETRYABLE_STATUSES]);
     }
 }

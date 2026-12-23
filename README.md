@@ -1,8 +1,15 @@
-# Eduardo Lima · Portfolio source
+# Laravel Portfolio · Eduardo Lima
 
 Public source for the [portfolio](https://eduardolima793.com/). The application uses Laravel, Filament, Blade, Tailwind CSS and MariaDB or MySQL. The public homepage presents software engineering for Dynamics 365, Power Platform, Dataverse and Azure.
 
 The seed creates a sample profile. Live site content, uploaded media, contacts and hosting configuration belong to the private installation. The public checkout does not have the deployment workflow.
+
+## Code organisation
+
+- HTTP routes select explicit controller actions. `SetSiteLocale` sets the language before controllers and form validation run.
+- `SiteContent` supplies the profile and page queries. Controllers pass that data to Blade templates.
+- `PublicationBody` renders Markdown and parses optional project workflows. The Eloquent `published` scope applies the same publication rules across the public site.
+- `SubmitContactMessage` stores the submission before calling `NotifyContact`. Filament uses the same service for eligible notification retries.
 
 ## Local development
 

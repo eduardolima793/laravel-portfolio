@@ -6,6 +6,7 @@ use App\Models\Post;
 use App\Models\ProfileSetting;
 use App\Models\Project;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -104,5 +105,22 @@ class PublicSiteTest extends TestCase
             ->assertSee('/en/projects/jarvis')
             ->assertDontSee('/en/projects/pharmaceutical-bi-interface');
         $this->get('/en/cv')->assertOk()->assertDontSee('/en/projects/jarvis');
+    }
+
+    public function test_home_loads_the_profile_once_without_querying_skills(): void
+    {
+        DB::flushQueryLog();
+        DB::enableQueryLog();
+        try {
+            $this->get('/en')->assertOk();
+            $queries = array_column(DB::getQueryLog(), 'query');
+        } finally {
+            DB::disableQueryLog();
+        }
+
+        $profileQueries = array_filter($queries, fn (string $query): bool => str_contains($query, 'from `profile_settings`'));
+        $skillQueries = array_filter($queries, fn (string $query): bool => str_contains($query, 'from `skills`'));
+        $this->assertCount(1, $profileQueries);
+        $this->assertSame([], $skillQueries);
     }
 }

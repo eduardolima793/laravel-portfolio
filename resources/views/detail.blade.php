@@ -1,6 +1,4 @@
-<x-layout :item="$item" :available-locales="$availableLocales">
-@php($article=request()->routeIs('article'))
-@php($content = $article ? ['body' => $item->text('body'), 'steps' => []] : $item->presentation(app()->getLocale()))
+<x-layout :profile="$profile" :item="$item" :available-locales="$availableLocales">
 <article class="reading">
 <a class="textlink" href="{{ route($article?'journal':'projects',app()->getLocale()) }}">← {{ __('site.'.($article?'journal':'projects')) }}</a>
 <h1>{{ $item->text('title') }}</h1>
@@ -17,7 +15,7 @@
     </ol>
 </figure>
 @endif
-<div class="prose">{!! Str::markdown($content['body'],['html_input'=>'strip','allow_unsafe_links'=>false,'max_nesting_level'=>20,'renderer'=>['soft_break'=>"<br>\n"]]) !!}</div>
+<div class="prose">{!! $content['html'] !!}</div>
 @if($item->attachment_path)
 <p><a class="textlink" href="{{ route('media',[app()->getLocale(),$article?'article-pdf':'project-pdf',$item->id]) }}">{{ __('site.attachment') }} <x-arrow/></a></p>
 @endif

@@ -51,5 +51,10 @@ class ContactTest extends TestCase
         app(NotifyContact::class)->send($message);
         Mail::assertSent(ContactReceived::class, 1);
         $this->assertNotNull($message->refresh()->notified_at);
+
+        config(['mail.contact_recipient' => null]);
+        app(NotifyContact::class)->send($message);
+        $this->assertSame('sent', $message->refresh()->notification_status);
+        Mail::assertSent(ContactReceived::class, 1);
     }
 }

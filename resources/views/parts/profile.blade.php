@@ -1,4 +1,3 @@
-@php($profile=App\Models\ProfileSetting::firstOrFail())
 @php($paragraphs = preg_split('/\R\h*\R/u', trim($profile->text('bio')), -1, PREG_SPLIT_NO_EMPTY) ?: [])
 @if(request()->routeIs('cv'))
     @php($paragraphs = array_slice($paragraphs, 0, 1))

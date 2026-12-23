@@ -6,11 +6,6 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class ContactRequest extends FormRequest
 {
-    protected function prepareForValidation(): void
-    {
-        app()->setLocale($this->route('locale'));
-    }
-
     public function rules(): array
     {
         return [

@@ -2,7 +2,8 @@
 
 return [
     'role' => 'Softwareentwickler',
-    'intro' => 'Ich entwerfe und entwickle Lösungen für Dynamics 365 Sales, Marketing und Customer Service und verbinde Geschäftsprozesse, Daten und Ereignisse mit Azure-Diensten.',
+    'intro' => 'In meiner aktuellen Rolle entwerfe und entwickle ich Lösungen für Dynamics 365 Customer Service und Marketing. Dabei verbinde ich Prozesse, Daten und Ereignisse mit Azure-Diensten. Im Laufe meiner Laufbahn habe ich auch mit Dynamics 365 Sales gearbeitet.',
+    'tools' => 'Technologien und Werkzeuge',
     'diagram' => 'Beispielarchitektur für CRM und Cloud',
     'reference' => 'Was ist Microsoft Power Platform?',
     'model_driven' => 'Modellgesteuerte Apps',

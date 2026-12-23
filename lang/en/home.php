@@ -2,7 +2,8 @@
 
 return [
     'role' => 'Software engineer',
-    'intro' => 'I design and build solutions for Dynamics 365 Sales, Marketing and Customer Service, connecting business processes, data and events to Azure services.',
+    'intro' => 'In my current role, I design and develop solutions for Dynamics 365 Customer Service and Marketing, connecting processes, data and events to Azure services. I have also worked with Dynamics 365 Sales in my career.',
+    'tools' => 'Technologies and tools',
     'diagram' => 'Example CRM and cloud architecture',
     'reference' => 'What is Microsoft Power Platform?',
     'model_driven' => 'Model-driven apps',

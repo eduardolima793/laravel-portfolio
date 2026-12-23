@@ -2,7 +2,8 @@
 
 return [
     'role' => 'Engenheiro de software',
-    'intro' => 'Trabalho em arquitetura e desenvolvimento de soluções para Dynamics 365 Sales, Marketing e Customer Service. Ligo processos, dados e eventos a serviços em Azure.',
+    'intro' => 'No meu trabalho atual, faço arquitetura e desenvolvimento de soluções para Dynamics 365 Customer Service e Marketing, ligando processos, dados e eventos a serviços em Azure. Ao longo do meu percurso, também trabalhei com Dynamics 365 Sales.',
+    'tools' => 'Tecnologias e ferramentas',
     'diagram' => 'Exemplo de arquitetura CRM e cloud',
     'reference' => 'O que é a Microsoft Power Platform',
     'model_driven' => 'Aplicações model-driven',

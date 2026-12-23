@@ -71,4 +71,27 @@ class PublicSiteTest extends TestCase
             ->assertSee('Descrição sem fluxo.')
             ->assertDontSee('Receive the input');
     }
+
+    public function test_home_shows_four_featured_projects_with_their_tools(): void
+    {
+        foreach (range(1, 5) as $index) {
+            Project::factory()->create([
+                'slug' => 'featured-example-'.$index,
+                'technologies' => ['Test tool '.$index],
+                'featured' => true,
+                'sort_order' => $index,
+                'status' => 'published',
+            ]);
+        }
+
+        $this->get('/en')
+            ->assertOk()
+            ->assertSeeInOrder([
+                '/en/projects/featured-example-1',
+                'Test tool 1',
+                '/en/projects/featured-example-4',
+                'Test tool 4',
+            ])
+            ->assertDontSee('/en/projects/featured-example-5');
+    }
 }

@@ -31,7 +31,7 @@ class PageController extends Controller
             $data['certificates'] = Certification::visible()->get();
         }
         if (in_array($page, ['home', 'projects'])) {
-            $data['projects'] = Project::published($locale)->when($page === 'home', fn ($q) => $q->where('featured', true)->limit(3))->orderBy('sort_order')->latest('published_at')->get();
+            $data['projects'] = Project::published($locale)->when($page === 'home', fn ($q) => $q->where('featured', true)->limit(4))->orderBy('sort_order')->latest('published_at')->get();
         }
         if (in_array($page, ['home', 'journal'])) {
             $posts = Post::published($locale)->latest('published_at')->latest('id');

@@ -42,6 +42,33 @@
     <a class="architecture-attribution" href="https://learn.microsoft.com/en-us/power-platform/developer/get-started" target="_blank" rel="noopener noreferrer">{{ __('home.reference') }} <span aria-hidden="true">↗</span></a>
 </figure>
 </section>
+@if($projects->isNotEmpty())
+    <section class="band featured-projects" aria-labelledby="featured-projects-title">
+        <div class="featured-projects-heading">
+            <h2 id="featured-projects-title">{{ __('site.selected') }}</h2>
+            <a class="textlink" href="{{ route('projects', app()->getLocale()) }}">{{ __('site.view') }} <x-arrow/></a>
+        </div>
+        <div class="featured-projects-grid">
+            @foreach($projects as $project)
+                <article class="featured-project">
+                    <h3>
+                        <a href="{{ route('project', [app()->getLocale(), $project->slug]) }}">
+                            {{ $project->text('title') }} <x-arrow/>
+                        </a>
+                    </h3>
+                    <p>{{ $project->text('summary') }}</p>
+                    @if($project->technologies)
+                        <ul aria-label="{{ __('home.tools') }}" role="list">
+                            @foreach($project->technologies as $technology)
+                                <li>{{ $technology }}</li>
+                            @endforeach
+                        </ul>
+                    @endif
+                </article>
+            @endforeach
+        </div>
+    </section>
+@endif
 <section class="engineering-practice band" aria-labelledby="practice-title">
     <h2 id="practice-title">{{ __('home.practice') }}</h2>
     <div class="engineering-cards">
@@ -70,7 +97,6 @@
 <div><p class="statement">{{ Str::before($profile->text('bio'), "\n") }}</p>
 <a class="textlink" href="{{ route('about',app()->getLocale()) }}">{{ __('site.more') }} <x-arrow/></a></div>
 </section>
-@if($projects->count())<section class="band"><h2>{{ __('site.selected') }}</h2>@include('parts.projects')</section>@endif
 @if($jobs->count())<section class="band"><h2>{{ __('site.recent') }}</h2>@include('parts.jobs')<a class="textlink" href="{{ route('experience',app()->getLocale()) }}">{{ __('site.all') }} <x-arrow/></a></section>@endif
 @if($posts->count())<section class="band"><h2>{{ __('site.latest') }}</h2>@include('parts.posts')</section>@endif
 </x-layout>

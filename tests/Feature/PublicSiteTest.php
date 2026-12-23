@@ -1,0 +1,51 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Post;
+use App\Models\ProfileSetting;
+use App\Models\Project;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
+
+class PublicSiteTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_pages_and_context(): void
+    {
+        foreach (['en', 'pt', 'de', 'fr'] as $locale) {
+            foreach (['', '/about', '/experience', '/projects', '/journal', '/contact', '/cv', '/privacy'] as $path) {
+                $this->get("/$locale$path")->assertOk()->assertSee('rel="canonical" href="'.url("/$locale$path").'"', false)->assertSee('hreflang="pt-PT"', false);
+            }
+        }
+        foreach (['/it', '/pt/other', '/pt/projects/missing', '/en/journal/missing', '/en/media/cv/1'] as $path) {
+            $this->get($path)->assertNotFound();
+        }
+        $this->get('/robots.txt')->assertOk()->assertSee('Disallow: /admin');
+    }
+
+    public function test_sitemap_and_markdown(): void
+    {
+        $p = Post::factory()->create(['status' => 'published', 'body' => ['en' => '# Example <script>bad()</script> [link](javascript:alert(1))', 'pt' => 'Teste']]);
+        $draft = Project::factory()->create();
+        $partial = Project::factory()->create(['status' => 'published', 'title' => ['en' => 'Only English']]);
+        $this->get('/en/journal/'.$p->slug)->assertOk()->assertSee('/pt/journal/'.$p->slug)->assertDontSee('<script>', false)->assertDontSee('javascript:', false);
+        $this->get('/fr/journal/'.$p->slug)->assertNotFound();
+        $this->get('/sitemap.xml')->assertOk()->assertSee('/pt/journal/'.$p->slug)->assertDontSee('/fr/journal/'.$p->slug)->assertDontSee($draft->slug)->assertDontSee('/pt/projects/'.$partial->slug)->assertSee('/en/projects/'.$partial->slug);
+        $p->update(['title' => ['fr' => 'Exemple'], 'excerpt' => ['fr' => 'Résumé'], 'body' => ['fr' => 'Article en français']]);
+        $this->get('/fr/journal/'.$p->slug)->assertOk()->assertSee('Article en français');
+    }
+
+    public function test_resume_is_private_until_approved(): void
+    {
+        Storage::fake('local');
+        Storage::disk('local')->put('resumes/demo.pdf', "%PDF-1.4\n%%EOF");
+        $profile = ProfileSetting::firstOrFail();
+        $profile->update(['cv_public_path' => 'resumes/demo.pdf']);
+        $this->get('/en/media/cv/1')->assertNotFound();
+        $profile->update(['cv_approved' => true]);
+        $this->get('/en/media/cv/1')->assertOk()->assertDownload('Eduardo-Lima.pdf');
+    }
+}

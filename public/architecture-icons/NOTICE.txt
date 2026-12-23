@@ -1,0 +1,5 @@
+Microsoft architecture icons
+These unmodified icons are used in a diagram illustrating how the products can work together. Microsoft retains all other rights.
+Dynamics 365: https://learn.microsoft.com/en-us/dynamics365/get-started/icons
+Power Platform: https://learn.microsoft.com/en-us/power-platform/guidance/icons
+Azure: https://learn.microsoft.com/en-us/azure/architecture/icons/

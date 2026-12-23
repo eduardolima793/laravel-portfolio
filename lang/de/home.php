@@ -2,15 +2,18 @@
 
 return [
     'role' => 'Softwareentwickler',
-    'intro' => 'Ich entwickle Erweiterungen, Integrationen und Automatisierungen für Geschäftsprozesse. Ich arbeite mit Dynamics 365 Customer Service, Power Platform, Dataverse und Azure.',
+    'intro' => 'Ich entwerfe und entwickle Lösungen für Dynamics 365 Sales, Marketing und Customer Service und verbinde Geschäftsprozesse, Daten und Ereignisse mit Azure-Diensten.',
     'diagram' => 'Beispielarchitektur für CRM und Cloud',
-    'reference' => 'Referenzarchitektur von Microsoft',
-    'example' => 'In einem typischen Ablauf geht eine Anfrage im CRM ein. Geschäftsregeln prüfen die Daten, ein Workflow leitet die Aufgabe weiter und eine API verbindet die beteiligten Systeme.',
+    'reference' => 'Was ist Microsoft Power Platform?',
+    'model_driven' => 'Modellgesteuerte Apps',
+    'events' => 'Ereignisse · APIs · Integrationen',
+    'workflow' => 'So funktioniert es',
+    'example' => 'Beispielprozess. Eine Änderung in einer modellgesteuerten App kann ein Ereignis auslösen, eine Genehmigung starten und Arbeit an Azure weiterleiten.',
     'steps' => [
         'intake' => 'Eine Serviceanfrage erfassen und den Fall im CRM verfolgen.',
         'rules' => 'Daten prüfen und bei Änderungen die Geschäftsregeln anwenden.',
         'automation' => 'Die Anfrage zur Genehmigung oder an das zuständige Team weiterleiten.',
-        'integration' => 'Ein anderes System über eine API anbinden.',
+        'integration' => 'Eine relevante Änderung wird an Service Bus gesendet. Eine Azure Function verarbeitet das Ereignis und bindet die Ziel-API an.',
     ],
     'delivery' => [
         'title' => 'Infrastruktur und Observability',

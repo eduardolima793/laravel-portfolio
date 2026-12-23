@@ -2,15 +2,18 @@
 
 return [
     'role' => 'Engenheiro de software',
-    'intro' => 'Desenvolvo extensões, integrações e automações para processos de negócio. Trabalho com Dynamics 365 Customer Service, Power Platform, Dataverse e Azure.',
+    'intro' => 'Trabalho em arquitetura e desenvolvimento de soluções para Dynamics 365 Sales, Marketing e Customer Service. Ligo processos, dados e eventos a serviços em Azure.',
     'diagram' => 'Exemplo de arquitetura CRM e cloud',
-    'reference' => 'Arquitetura de referência da Microsoft',
-    'example' => 'Num fluxo típico, um pedido entra no CRM. As regras validam os dados, a automação encaminha o trabalho e uma API liga os sistemas que precisam de trocar informação.',
+    'reference' => 'O que é a Microsoft Power Platform',
+    'model_driven' => 'Aplicações model-driven',
+    'events' => 'Eventos · APIs · Integrações',
+    'workflow' => 'Como funciona',
+    'example' => 'Processo de negócio ilustrativo. Uma alteração numa aplicação model-driven pode gerar um evento, desencadear uma aprovação e enviar trabalho para Azure.',
     'steps' => [
         'intake' => 'Registar um pedido de serviço e acompanhar o caso no CRM.',
         'rules' => 'Validar dados e aplicar as regras de negócio quando o registo é atualizado.',
         'automation' => 'Enviar o pedido para aprovação ou para a equipa responsável.',
-        'integration' => 'Executar a integração com outro sistema através de uma API.',
+        'integration' => 'Uma alteração relevante é publicada no Service Bus. Uma Azure Function processa o evento e integra com a API de destino.',
     ],
     'delivery' => [
         'title' => 'Infraestrutura e observabilidade',

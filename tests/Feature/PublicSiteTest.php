@@ -48,4 +48,27 @@ class PublicSiteTest extends TestCase
         $profile->update(['cv_approved' => true]);
         $this->get('/en/media/cv/1')->assertOk()->assertDownload('Eduardo-Lima.pdf');
     }
+
+    public function test_project_workflows_are_rendered_as_text_in_the_current_locale(): void
+    {
+        $project = Project::factory()->create([
+            'status' => 'published',
+            'body' => [
+                'en' => "Overview\n\n```workflow\nCollect | Receive the input\nProcess | <b>Summarise the input</b>\n```\n\nEnd of overview",
+                'pt' => 'Descrição sem fluxo.',
+            ],
+        ]);
+
+        $this->get('/en/projects/'.$project->slug)
+            ->assertOk()
+            ->assertSee('How it works')
+            ->assertSee('Receive the input')
+            ->assertSee('&lt;b&gt;Summarise the input&lt;/b&gt;', false)
+            ->assertDontSee('language-workflow', false)
+            ->assertSee('End of overview');
+        $this->get('/pt/projects/'.$project->slug)
+            ->assertOk()
+            ->assertSee('Descrição sem fluxo.')
+            ->assertDontSee('Receive the input');
+    }
 }

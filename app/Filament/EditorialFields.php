@@ -10,12 +10,14 @@ use Illuminate\Support\Str;
 
 class EditorialFields
 {
-    public static function translated(string $name, bool $required = true): array
+    public static function translated(string $name, bool $required = true, bool $workflow = false): array
     {
         $fields = [];
         foreach (array_keys(config('app.site_locales')) as $lang) {
             $field = match ($name) {
-                'body' => Textarea::make("$name.$lang")->rows(12)->maxLength(60000)->columnSpanFull()->helperText('Markdown. Raw HTML is stripped.'),
+                'body' => Textarea::make("$name.$lang")->rows(12)->maxLength(60000)->columnSpanFull()->helperText(
+                    $workflow ? 'Markdown. Add an optional fenced workflow block with 2–6 lines, each formatted as Title | description.' : 'Markdown. Raw HTML is stripped.'
+                ),
                 'highlights' => Textarea::make("$name.$lang")->rows(4)->maxLength(4000)->helperText('Enter one bullet point per line.'),
                 'description','bio','summary','excerpt','seo_description' => Textarea::make("$name.$lang")->rows(4)->maxLength(4000),
                 default => TextInput::make("$name.$lang")->maxLength(255)

@@ -34,7 +34,7 @@ $description=$name==='home'?__('home.intro'):($item?($item->text('seo_descriptio
 <body>
 <a href="#main" class="skip">{{ __('site.skip') }}</a>
 <header class="wrap flex items-center justify-between">
-<a class="brand flex items-center" href="{{ route('home',$locale) }}"><b>EL<span>.</span></b>{{ $profile->display_name }}</a>
+<a class="brand flex items-center" href="{{ route('home',$locale) }}" aria-label="{{ $profile->display_name }} · {{ __('site.home') }}"><b aria-hidden="true">EL<span>.</span></b></a>
 <nav class="desktop flex items-center">
 @foreach($links as $link)
 <a @if($link===$current) aria-current="page" @endif href="{{ route($link,$locale) }}">{{ __('site.'.$link) }}</a>

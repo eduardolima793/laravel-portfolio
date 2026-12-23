@@ -2,7 +2,7 @@
 
 return [
     'home' => 'Home',
-    'about' => 'About',
+    'about' => 'About me',
     'experience' => 'Experience',
     'projects' => 'Projects',
     'journal' => 'Journal',

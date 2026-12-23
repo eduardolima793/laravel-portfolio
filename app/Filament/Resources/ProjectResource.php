@@ -27,7 +27,7 @@ class ProjectResource extends Resource
             TextInput::make('slug')->required()->maxLength(150)->regex('/^[a-z0-9]+(?:-[a-z0-9]+)*$/')->unique(ignoreRecord: true),
             ...EditorialFields::translated('title'),
             ...EditorialFields::translated('summary'),
-            ...EditorialFields::translated('body'),
+            ...EditorialFields::translated('body', workflow: true),
             TagsInput::make('technologies')->nestedRecursiveRules(['string', 'max:80'])->default([]),
             EditorialFields::file('cover_path'),
             EditorialFields::file('attachment_path')->label('PDF attachment'),

@@ -2,15 +2,18 @@
 
 return [
     'role' => 'Ingénieur logiciel',
-    'intro' => 'Je développe des extensions, des intégrations et des automatisations pour les processus métier. Je travaille avec Dynamics 365 Customer Service, Power Platform, Dataverse et Azure.',
+    'intro' => 'Je conçois et développe des solutions pour Dynamics 365 Sales, Marketing et Customer Service en reliant processus métier, données et événements à des services Azure.',
     'diagram' => 'Exemple d’architecture CRM et cloud',
-    'reference' => 'Architecture de référence Microsoft',
-    'example' => 'Dans un flux type, une demande arrive dans le CRM. Les règles métier valident les données, l’automatisation oriente la demande et une API relie les systèmes qui échangent des informations.',
+    'reference' => 'Qu’est-ce que Microsoft Power Platform ?',
+    'model_driven' => 'Applications pilotées par modèle',
+    'events' => 'Événements · API · Intégrations',
+    'workflow' => 'Comment ça marche',
+    'example' => 'Exemple de processus métier. Une modification dans une application pilotée par modèle peut déclencher un événement, une approbation et un traitement dans Azure.',
     'steps' => [
         'intake' => 'Enregistrer une demande de service et suivre le dossier dans le CRM.',
         'rules' => 'Valider les données et appliquer les règles métier lors de la mise à jour.',
         'automation' => 'Envoyer la demande pour approbation ou l’orienter vers l’équipe responsable.',
-        'integration' => 'Relier un autre système par une API.',
+        'integration' => 'Une modification pertinente est publiée dans Service Bus. Une Azure Function traite l’événement et appelle l’API cible.',
     ],
     'delivery' => [
         'title' => 'Infrastructure et observabilité',

@@ -2,15 +2,18 @@
 
 return [
     'role' => 'Software engineer',
-    'intro' => 'I build extensions, integrations and automations for business processes. I work with Dynamics 365 Customer Service, Power Platform, Dataverse and Azure.',
+    'intro' => 'I design and build solutions for Dynamics 365 Sales, Marketing and Customer Service, connecting business processes, data and events to Azure services.',
     'diagram' => 'Example CRM and cloud architecture',
-    'reference' => 'Microsoft reference architecture',
-    'example' => 'In a typical workflow, a request enters the CRM. Business rules validate the data, automation routes the work, and an API connects systems that need to exchange information.',
+    'reference' => 'What is Microsoft Power Platform?',
+    'model_driven' => 'Model-driven apps',
+    'events' => 'Events · APIs · Integrations',
+    'workflow' => 'How it works',
+    'example' => 'Illustrative business process. A change in a model-driven app can raise an event, trigger an approval and send work to Azure.',
     'steps' => [
         'intake' => 'Record a service request and track the case in the CRM.',
         'rules' => 'Validate data and apply business rules when the record changes.',
         'automation' => 'Send the request for approval or route it to the responsible team.',
-        'integration' => 'Run an integration with another system through an API.',
+        'integration' => 'A relevant change is published to Service Bus. An Azure Function processes the event and integrates with the target API.',
     ],
     'delivery' => [
         'title' => 'Infrastructure and observability',

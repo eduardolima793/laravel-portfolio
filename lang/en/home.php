@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'about_studies' => 'Projects that shaped my work',
     'role' => 'Software engineer',
     'intro' => 'In my current role, I design and develop solutions for Dynamics 365 Customer Service and Marketing, connecting processes, data and events to Azure services. I have also worked with Dynamics 365 Sales in my career.',
     'tools' => 'Technologies and tools',

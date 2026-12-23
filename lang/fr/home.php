@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'about_studies' => 'Projets qui ont marqué mon parcours',
     'role' => 'Ingénieur logiciel',
     'intro' => 'Dans mon poste actuel, je conçois et développe des solutions pour Dynamics 365 Customer Service et Marketing en reliant les processus, les données et les événements à des services Azure. J’ai également travaillé avec Dynamics 365 Sales au cours de mon parcours.',
     'tools' => 'Technologies et outils',

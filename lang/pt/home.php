@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'about_studies' => 'Projetos que explicam o meu percurso',
     'role' => 'Engenheiro de software',
     'intro' => 'No meu trabalho atual, faço arquitetura e desenvolvimento de soluções para Dynamics 365 Customer Service e Marketing, ligando processos, dados e eventos a serviços em Azure. Ao longo do meu percurso, também trabalhei com Dynamics 365 Sales.',
     'tools' => 'Tecnologias e ferramentas',

@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'about_studies' => 'Projekte, die meine Arbeit geprägt haben',
     'role' => 'Softwareentwickler',
     'intro' => 'In meiner aktuellen Rolle entwerfe und entwickle ich Lösungen für Dynamics 365 Customer Service und Marketing. Dabei verbinde ich Prozesse, Daten und Ereignisse mit Azure-Diensten. Im Laufe meiner Laufbahn habe ich auch mit Dynamics 365 Sales gearbeitet.',
     'tools' => 'Technologien und Werkzeuge',

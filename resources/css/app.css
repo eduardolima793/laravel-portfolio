@@ -101,6 +101,7 @@ h2+.row{margin-top:2rem}
 .featured-project p{font-size:clamp(.96rem,1.3vw,1.1rem);line-height:1.55}
 .featured-project ul{display:flex;flex-wrap:wrap;gap:.35rem;padding-top:.45rem;margin-top:auto}
 .featured-project li{border:1px solid #b2c5b7;background:#eef3ec;color:#254437;border-radius:4px;padding:.23rem .52rem;font-size:.81rem;font-weight:600;line-height:1.3}
+.profile-narrative>p+p{margin-top:1.15rem}
 .engineering-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 .engineering-cards article{border:1px solid #bdc9bf;border-radius:.55rem;background:#eef0e9;padding:clamp(1.2rem,3vw,2.15rem);display:flex;flex-direction:column;gap:.7rem}
 .engineering-cards article h3{font-size:clamp(1.3rem,2.2vw,2rem);margin:0}

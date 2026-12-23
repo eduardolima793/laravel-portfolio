@@ -30,6 +30,12 @@ class PageController extends Controller
             $data['education'] = Education::visible()->get();
             $data['certificates'] = Certification::visible()->get();
         }
+        if ($page === 'about') {
+            $data['aboutProjects'] = Project::published($locale)
+                ->whereIn('slug', ['jarvis', 'pharmaceutical-bi-interface'])
+                ->orderBy('sort_order')
+                ->get();
+        }
         if (in_array($page, ['home', 'projects'])) {
             $data['projects'] = Project::published($locale)->when($page === 'home', fn ($q) => $q->where('featured', true)->limit(4))->orderBy('sort_order')->latest('published_at')->get();
         }

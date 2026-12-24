@@ -1,3 +1,5 @@
+import './section-rail';
+
 const root = document.documentElement;
 const button = document.querySelector('[data-theme-toggle]');
 const motion = document.querySelector('[data-motion-toggle]');

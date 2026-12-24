@@ -25,7 +25,7 @@ svg{flex-shrink:0}
 .wrap{width:min(88%,1296px);margin-inline:auto}
 .skip{position:absolute;left:1rem;top:-100px;background:white;padding:1rem;z-index:5}
 .skip:focus{top:1rem}
-header{height:96px;border-bottom:1px solid #a3ada4}
+header{height:96px}
 .brand{font-size:1.065rem;font-weight:600;letter-spacing:-.045em;gap:17px}
 .brand b{font-size:2.22rem;letter-spacing:-.085em;font-weight:750}
 .brand span,.hero span,.location,.dates,.label,.textlink{color:var(--color-forest)}
@@ -47,14 +47,14 @@ html[lang=pt-PT] .hero h1{font-size:clamp(2.7rem,5.1vw,4.85rem)}
 .secondary{background:none;color:#20231F;border-color:#94a095}
 .button:hover{color:white;background:#20231F;text-decoration:none}
 .art{grid-column:span 6;width:100%;height:auto;justify-self:end}
-.band,.row{border-top:1px solid #a3ada4;padding-block:clamp(2.5rem,5.5vw,5.4rem)}
+.band,.row{padding-block:clamp(2.5rem,5.5vw,5.4rem)}
 .split>:first-child{grid-column:span 4}
 .split>:nth-child(2){grid-column:span 8}
 .statement{font-size:clamp(1.4rem,2.45vw,2.15rem);line-height:1.37;letter-spacing:-.044em;color:#20231f;text-wrap:pretty}
 .label{display:flex;align-items:center;gap:.8rem;align-self:start;padding-top:.45rem}
 .label:before{content:'';height:9px;width:9px;background:#466354}
 .textlink{display:inline-flex;gap:1rem;align-items:center;margin-top:1.8rem;font-weight:560}
-.row{padding-block:2.15rem;border-color:#cdd2ca}
+.row{padding-block:2.15rem;border-top:1px solid #cdd2ca}
 h2+.row{margin-top:2rem}
 .row b{font-weight:550}
 .row p:not(.dates){margin-top:.7rem;max-width:62ch}
@@ -138,7 +138,7 @@ h2+.row{margin-top:2rem}
 .prose ul,.prose ol{list-style:revert;padding-left:1.5rem}
 .prose pre{overflow:auto;background:white;padding:1rem}
 .prose a,form a{text-decoration:underline;text-underline-offset:.2em;color:#466354}
-footer{border-top:1px solid #a3ada4;padding:2.2rem 0;font-size:.85rem}
+footer{padding:2.2rem 0;font-size:.85rem}
 main{min-height:62vh}
 @media(max-width:940px){
 .desktop{display:none}

@@ -7,6 +7,7 @@
     --signal-line: #29394b;
     background: radial-gradient(ellipse at 74% -7%, #1a2841 0, transparent 43%), var(--signal-surface);
     color: var(--signal-text);
+    overflow-x: clip;
 }
 
 .home-shell .wrap { width: min(91%, 1420px); }
@@ -21,12 +22,24 @@
 .home-shell footer .profile-link { color: var(--signal-text); }
 
 .signal-hero {
+    position: relative;
+    isolation: isolate;
     display: grid;
     grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
     align-items: center;
     gap: clamp(2.4rem, 5vw, 6.5rem);
     padding-block: clamp(2.6rem, 4.7vw, 5rem);
 }
+
+.signal-backdrop { position: absolute; z-index: -1; top: 0; left: 50%; width: 100vw; height: 100%; transform: translateX(-50%); pointer-events: none; opacity: .48; }
+.signal-backdrop pattern path { stroke: var(--signal-line); opacity: .65; }
+.signal-backdrop-cables, .signal-backdrop-packets { fill: none; }
+.signal-backdrop-cables { stroke: #516e90; stroke-width: 1.2; opacity: .7; }
+.signal-backdrop-packets { stroke: #73e5df; stroke-width: 2; stroke-dasharray: 6 94; }
+.signal-backdrop-packets use { animation: ambient-signal 8s linear infinite; }
+.signal-backdrop-packets use:nth-child(2) { animation-delay: -3.2s; animation-duration: 10s; }
+.signal-backdrop-packets use:nth-child(3) { animation-delay: -5.7s; animation-duration: 12s; }
+.signal-backdrop-junctions { fill: #a4eadf; opacity: .66; }
 
 .signal-intro h1 {
     margin: 1.4rem 0 1.7rem;
@@ -73,26 +86,39 @@
 }
 
 .workflow-bar h2 { display: flex; align-items: center; gap: .65rem; font-size: 1rem; letter-spacing: -.025em; }
-.workflow-bar > span { color: var(--signal-muted); font: .67rem/1.35 ui-monospace, monospace; }
 .workflow-signal { width: .44rem; height: .44rem; border-radius: 50%; background: var(--signal-accent); box-shadow: 0 0 .75rem #69f7ecb0; }
+.motion-toggle { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 1px solid var(--signal-line); border-radius: .4rem; color: var(--signal-muted); }
+.motion-play, [data-motion=paused] .motion-pause { display: none; }
+[data-motion=paused] .motion-play { display: block; }
 .workflow-scenarios { display: flex; flex-wrap: wrap; gap: .45rem; padding: .75rem clamp(.8rem, 2.4vw, 1.3rem); background: #0f1723; }
 .workflow-scenarios button, .workflow-run { min-height: 2.55rem; border: 1px solid #3a4b60; border-radius: .38rem; padding: .36rem .68rem; font-size: .77rem; font-weight: 650; }
 .workflow-scenarios button { color: #c6d3e2; }
 .workflow-scenarios button[aria-pressed=true] { border-color: #69bfb7; color: #a1fff1; background: #153136; }
-.workflow-stage { position: relative; aspect-ratio: 2.65; isolation: isolate; background: #080f18; }
-.workflow-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; }
-.workflow-stage::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #080f188c, transparent 39%, #080f18c9); pointer-events: none; }
-.workflow-event { position: absolute; z-index: 1; top: .7rem; left: 1.12rem; color: #b7eef9; font-size: clamp(.62rem, 1.3vw, .78rem); }
-.workflow-wires { position: absolute; z-index: 1; inset: auto 0 0; width: 100%; height: 55%; overflow: visible; }
-.workflow-wires path { fill: none; vector-effect: non-scaling-stroke; }
-.workflow-wire-bed, .workflow-wire-branch { stroke: #79eee68a; stroke-width: 1.2; }
-.workflow-terminals circle { fill: #b4fcff; filter: drop-shadow(0 0 4px #60e8fd); }
-.workflow-wire { stroke: #bcfffb; stroke-width: 3; opacity: 0; }
+.workflow-stage {
+    position: relative;
+    isolation: isolate;
+    aspect-ratio: 2.48;
+    min-height: 15.8rem;
+    background: radial-gradient(ellipse at 49% 45%, #2039589e, transparent 71%),
+        radial-gradient(#4c749e80 .65px, transparent .65px) 0 0 / 15px 15px,
+        #0b1420;
+}
+.workflow-wires { position: absolute; inset: 0; width: 100%; height: 100%; }
+.workflow-wires :is(path, use) { fill: none; }
+.workflow-wire-bed { stroke: #6d8eab; stroke-width: 1.9; }
+.workflow-branch { stroke: #44617e; stroke-width: 1.05; }
+.workflow-wire-ambient { stroke: #79f7eb; stroke-width: 2.8; stroke-dasharray: 8 92; animation: ambient-signal 2.9s linear infinite; filter: drop-shadow(0 0 4px #67dacb); }
+.workflow-wire-ambient:nth-of-type(5) { animation-delay: -.95s; stroke: #8db4ff; }
+.workflow-wire-ambient:nth-of-type(8) { animation-delay: -1.9s; }
+.workflow-wire { stroke: #bcfffb; stroke-width: 4; opacity: 0; }
 .workflow-wire.is-passed { stroke: #a0ffeb; opacity: .63; }
 .workflow-wire.is-live { opacity: 1; stroke-dasharray: 21 79; animation: travel-signal 1.12s linear both; filter: drop-shadow(0 0 1px #baffef) drop-shadow(0 0 7px #64fce7); }
-.workflow-console[data-enhanced] [data-mode=ready] .workflow-wire:not(.is-passed) { stroke-dasharray: 14 86; animation: travel-signal 1.12s linear 1 both; animation-delay: calc(var(--wire-index, 0) * 1.12s); }
-.workflow-wire[data-wire="1"] { --wire-index: 1; }
-.workflow-wire[data-wire="2"] { --wire-index: 2; }
+[data-motion=paused] :is(.signal-backdrop-packets use, .workflow-wire-ambient) { animation-play-state: paused; }
+
+@keyframes ambient-signal {
+    from { stroke-dashoffset: 100; }
+    to { stroke-dashoffset: 0; }
+}
 
 @keyframes travel-signal {
     0% { opacity: 0; stroke-dashoffset: 100; }
@@ -100,9 +126,32 @@
     100% { opacity: 0; stroke-dashoffset: 0; }
 }
 
-.workflow-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .32rem; margin: 0; padding: .65rem .65rem .8rem; }
-.workflow-steps li { min-width: 0; display: flex; text-align: center; justify-content: center; align-items: stretch; }
-.workflow-static-node, .workflow-node { display: grid; align-content: center; width: 100%; min-height: 2.65rem; padding: .25rem .22rem; border: 1px solid #2b3b4e; border-radius: .35rem; background: #141f2e; color: #b9c9de; font-size: clamp(.62rem, 1.1vw, .76rem); line-height: 1.25; }
+.workflow-steps { position: absolute; inset: 0; display: grid; grid-template: repeat(3, 1fr) / repeat(6, minmax(0, 1fr)); margin: 0; }
+.workflow-steps li { min-width: 0; display: grid; place-items: center; padding-inline: .35rem; }
+.workflow-steps li:nth-child(1) { grid-area: 2 / 1 / 3 / 3; }
+.workflow-steps li:nth-child(2) { grid-area: 1 / 3 / 2 / 5; }
+.workflow-steps li:nth-child(3) { grid-area: 2 / 5 / 3 / 7; }
+.workflow-steps li:nth-child(4) { grid-area: 3 / 3 / 4 / 5; }
+.workflow-static-node, .workflow-node {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(.28rem, 1vw, .65rem);
+    width: min(100%, 12.5rem);
+    min-height: 3.1rem;
+    padding: .5rem .3rem;
+    border: 1px solid #556f8c;
+    border-radius: .5rem;
+    background: #152338;
+    color: #d3e2f5;
+    box-shadow: 0 5px 16px #060e1973;
+    font-size: clamp(.67rem, 1.18vw, .88rem);
+    line-height: 1.23;
+}
+.workflow-node img { flex: 0 0 auto; width: clamp(1rem, 2vw, 1.48rem); height: auto; }
+.workflow-node strong, .workflow-node small { display: block; }
+.workflow-node small { margin-top: .2rem; font-size: .73em; color: inherit; opacity: .83; }
+.workflow-node-port { width: .65rem; height: .65rem; flex: 0 0 .65rem; border: 1px solid #7edbd8; border-radius: .16rem; box-shadow: inset 0 0 6px #7edbd840; transform: rotate(45deg); }
 .workflow-node[aria-current=step] { background: #153a3e; border-color: #6bf3d7; color: #c0fff0; box-shadow: inset 0 0 .9rem #75f9e221; }
 .workflow-node.is-passed { border-color: #426d70; color: #b6e5df; }
 .workflow-flow[data-mode=review] .workflow-node[aria-current=step] { background: #392e1b; border-color: #eab96d; color: #ffe2b2; }
@@ -153,12 +202,15 @@
 }
 
 @media (max-width: 420px) {
+    .workflow-node { flex-direction: column; min-height: 4rem; }
+    .workflow-stage { min-height: 17rem; }
     .workflow-details { grid-template-columns: minmax(0, 1fr); }
     .workflow-run { justify-self: start; }
     .signal-practice-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .workflow-console[data-enhanced] .workflow-wire { animation: none !important; }
+    :is(.signal-backdrop-packets use, .workflow-wire-ambient, .workflow-wire.is-live) { animation: none !important; }
+    .signal-backdrop-packets, .workflow-wire-ambient { opacity: 0; }
     .workflow-wire.is-live { stroke-dasharray: none; }
 }

@@ -13,7 +13,7 @@ $title=$name==='home'?$profile->display_name.' · '.__('home.role').' · Dynamic
 $description=$name==='home'?__('home.intro'):($item?($item->text('seo_description')?:$item->text($name==='article'?'excerpt':'summary')):__('site.'.$name).' · '.$profile->text('seo_description'));
 @endphp
 <!doctype html>
-<html lang="{{ $localeTags[$locale] }}">
+<html lang="{{ $localeTags[$locale] }}" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,7 +28,8 @@ $description=$name==='home'?__('home.intro'):($item?($item->text('seo_descriptio
 <link rel="alternate" hreflang="{{ $localeTags[$lang] }}" href="{{ $to($lang) }}">
 @endforeach
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
-@vite('resources/css/app.css')
+@include('parts.theme-head')
+@vite(['resources/css/app.css', 'resources/js/theme.js'])
 @if($name === 'home')
     @vite('resources/js/workflow.js')
 @endif
@@ -42,8 +43,13 @@ $description=$name==='home'?__('home.intro'):($item?($item->text('seo_descriptio
 <a @if($link===$current) aria-current="page" @endif href="{{ route($link,$locale) }}">{{ __('site.'.$link) }}</a>
 @endforeach
 </nav>
-<div class="flex items-center gap-6">
+<div class="site-actions">
 @include('parts.language')
+<button type="button" class="theme-toggle" data-theme-toggle
+    data-light="{{ __('automation.theme_light') }}" data-dark="{{ __('automation.theme_dark') }}" hidden>
+    <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>
+    <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="19" height="19" aria-hidden="true"><path d="M20.7 14.2A8.8 8.8 0 0 1 9.8 3.3 8.9 8.9 0 1 0 20.7 14.2Z"/></svg>
+</button>
 <details class="mobile"><summary aria-label="{{ __('site.menu') }}"><i></i><i></i></summary>
 <nav aria-label="{{ __('site.menu') }}">
 @foreach($links as $link)<a @if($link===$current) aria-current="page" @endif href="{{ route($link,$locale) }}">{{ __('site.'.$link) }} <x-arrow/></a>@endforeach

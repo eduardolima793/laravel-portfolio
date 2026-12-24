@@ -1,11 +1,16 @@
 @php($flows = __('automation.flows'))
+@php($crmIcons = ['dynamics-customer-service', 'dataverse', 'azure-service-bus', 'azure-functions'])
 <section class="workflow-console" aria-labelledby="workflow-console-title" data-workflow
     data-run="{{ __('automation.run') }}" data-pause="{{ __('automation.pause') }}"
     data-resume="{{ __('automation.resume') }}" data-replay="{{ __('automation.replay') }}"
     data-review="{{ __('automation.review') }}" data-complete="{{ __('automation.complete') }}">
     <div class="workflow-bar">
         <h2 id="workflow-console-title"><span class="workflow-signal" aria-hidden="true"></span>{{ __('automation.title') }}</h2>
-        <span>{{ __('automation.demo') }}</span>
+        <button type="button" class="motion-toggle" data-motion-toggle
+            data-pause="{{ __('automation.motion_pause') }}" data-play="{{ __('automation.motion_resume') }}" hidden>
+            <svg class="motion-pause" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg>
+            <svg class="motion-play" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l11 7-11 7z"/></svg>
+        </button>
     </div>
     <div class="workflow-scenarios" role="group" aria-label="{{ __('automation.scenario') }}" data-scenarios hidden>
         @foreach($flows as $name => $flow)
@@ -17,28 +22,36 @@
             @if(isset($flow['review_step'])) data-review-step="{{ $flow['review_step'] }}" @endif
             @unless($loop->first) hidden @endunless>
             <div class="workflow-stage">
-                <img src="{{ asset('visuals/workflow-sculpture.webp') }}" width="1536" height="1024" alt="">
-                <code class="workflow-event">{{ $flow['event'] }}</code>
-                <svg class="workflow-wires" viewBox="0 0 640 86" preserveAspectRatio="none" aria-hidden="true">
-                    <path d="M80 28C124 28 142 53 187 53H209C218 53 231 42 240 42 M240 42C288 42 301 62 336 62H360C377 62 383 31 400 31 M400 31C433 31 436 59 469 59H514C536 59 537 45 560 45" class="workflow-wire-bed"/>
-                    <path d="M80 28C124 28 142 53 187 53H209C218 53 231 42 240 42" class="workflow-wire" data-wire="0" pathLength="100"/>
-                    <path d="M240 42C288 42 301 62 336 62H360C377 62 383 31 400 31" class="workflow-wire" data-wire="1" pathLength="100"/>
-                    <path d="M400 31C433 31 436 59 469 59H514C536 59 537 45 560 45" class="workflow-wire" data-wire="2" pathLength="100"/>
-                    <path d="M470 59C495 59 502 76 536 76H606" class="workflow-wire-branch"/>
-                    <g class="workflow-terminals">
-                        <circle cx="80" cy="28" r="4"/><circle cx="240" cy="42" r="4"/>
-                        <circle cx="400" cy="31" r="4"/><circle cx="560" cy="45" r="4"/><circle cx="606" cy="76" r="2"/>
-                    </g>
+                <svg class="workflow-wires" viewBox="0 0 640 270" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                        <path id="wire-{{ $name }}-0" d="M106 135H196Q212 135 212 119V61Q212 45 228 45H320" pathLength="100"/>
+                        <path id="wire-{{ $name }}-1" d="M320 45H409Q425 45 425 61V119Q425 135 441 135H534" pathLength="100"/>
+                        <path id="wire-{{ $name }}-2" d="M534 135H443Q427 135 427 151V209Q427 225 411 225H320" pathLength="100"/>
+                    </defs>
+                    <path class="workflow-branch" d="M0 180H120Q136 180 136 196V233Q136 249 152 249H246M394 23H512Q528 23 528 39V61Q528 77 544 77H640"/>
+                    @foreach(range(0, 2) as $wire)
+                        <use class="workflow-wire-bed" href="#wire-{{ $name }}-{{ $wire }}"/>
+                        <use class="workflow-wire-ambient" href="#wire-{{ $name }}-{{ $wire }}"/>
+                        <use class="workflow-wire" data-wire="{{ $wire }}" href="#wire-{{ $name }}-{{ $wire }}"/>
+                    @endforeach
                 </svg>
+                <ol class="workflow-steps" aria-label="{{ __('automation.steps') }}">
+                    @foreach($flow['steps'] as [$tool, $label, $description])
+                        <li>
+                            <span class="workflow-static-node" data-static-node>{{ $tool }}</span>
+                            <button class="workflow-node" type="button" data-node="{{ $loop->index }}"
+                                aria-controls="flow-copy-{{ $name }}-{{ $loop->index }}" hidden>
+                                @if($name === 'crm')
+                                    <img src="{{ asset('architecture-icons/'.$crmIcons[$loop->index].'.svg') }}" alt="" width="24" height="24">
+                                @else
+                                    <span class="workflow-node-port" aria-hidden="true"></span>
+                                @endif
+                                <span><strong>{{ $tool }}</strong><small>{{ $label }}</small></span>
+                            </button>
+                        </li>
+                    @endforeach
+                </ol>
             </div>
-            <ol class="workflow-steps" aria-label="{{ __('automation.steps') }}">
-                @foreach($flow['steps'] as [$tool, $label, $description])
-                    <li>
-                        <span class="workflow-static-node" data-static-node>{{ $tool }}</span>
-                        <button class="workflow-node" type="button" data-node="{{ $loop->index }}" aria-controls="flow-copy-{{ $name }}-{{ $loop->index }}" hidden>{{ $tool }}</button>
-                    </li>
-                @endforeach
-            </ol>
             <div class="workflow-details">
                 <div class="workflow-copy" aria-live="polite">
                     @foreach($flow['steps'] as [$tool, $label, $description])

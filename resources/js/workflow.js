@@ -123,3 +123,21 @@ function initialiseWorkflow(consoleElement) {
 }
 
 document.querySelectorAll('[data-workflow]').forEach(initialiseWorkflow);
+
+const motionToggle = document.querySelector('[data-motion-toggle]');
+const hero = motionToggle?.closest('[data-signal-hero]');
+
+if (motionToggle && hero && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    function updateMotionToggle() {
+        const label = hero.dataset.motion === 'paused' ? motionToggle.dataset.play : motionToggle.dataset.pause;
+        motionToggle.setAttribute('aria-label', label);
+        motionToggle.title = label;
+    }
+
+    updateMotionToggle();
+    motionToggle.hidden = false;
+    motionToggle.addEventListener('click', () => {
+        hero.dataset.motion = hero.dataset.motion === 'paused' ? 'running' : 'paused';
+        updateMotionToggle();
+    });
+}

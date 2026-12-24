@@ -5,12 +5,11 @@ return [
     'role' => 'Engenheiro de software',
     'intro' => 'No meu trabalho atual, faço arquitetura e desenvolvimento de soluções para Dynamics 365 Customer Service e Marketing, ligando processos, dados e eventos a serviços em Azure. Ao longo do meu percurso, também trabalhei com Dynamics 365 Sales.',
     'tools' => 'Tecnologias e ferramentas',
-    'diagram' => 'Exemplo de arquitetura CRM e cloud',
+    'diagram' => 'Arquitetura CRM e cloud',
     'reference' => 'O que é a Microsoft Power Platform',
     'model_driven' => 'Aplicações model-driven',
     'events' => 'Eventos · APIs · Integrações',
     'workflow' => 'Como funciona',
-    'example' => 'Processo de negócio ilustrativo. Uma alteração numa aplicação model-driven pode gerar um evento, desencadear uma aprovação e enviar trabalho para Azure.',
     'steps' => [
         'intake' => 'Registar um pedido de serviço e acompanhar o caso no CRM.',
         'rules' => 'Validar dados e aplicar as regras de negócio quando o registo é atualizado.',

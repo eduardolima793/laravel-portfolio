@@ -2,9 +2,12 @@
 
 return [
     'lead' => 'Desenho e implemento soluções de CRM, automações e integrações orientadas a eventos com Dynamics 365, Power Platform e Azure.',
-    'title' => 'Do sinal à ação',
+    'title' => 'Mapa de integrações',
+    'theme_light' => 'Ativar modo claro',
+    'theme_dark' => 'Ativar modo escuro',
+    'motion_pause' => 'Pausar animação de fundo',
+    'motion_resume' => 'Retomar animação de fundo',
     'scenario' => 'Cenário de automação',
-    'demo' => 'Simulação com dados de exemplo',
     'run' => 'Executar fluxo',
     'pause' => 'Pausar',
     'resume' => 'Continuar',
@@ -17,7 +20,6 @@ return [
     'flows' => [
         'crm' => [
             'title' => 'CRM e Azure',
-            'event' => 'case.created',
             'steps' => [
                 ['Dynamics 365', 'Pedido recebido', 'Um pedido de suporte entra no Dynamics 365 Customer Service.'],
                 ['Dataverse · C#', 'Validar dados', 'Um plugin valida os campos antes de emitir o evento.'],
@@ -27,9 +29,8 @@ return [
         ],
         'transcription' => [
             'title' => 'Transcrição e IA',
-            'event' => 'audio.uploaded',
             'steps' => [
-                ['Softr', 'Receber áudio', 'Um ficheiro de áudio de exemplo entra pelo formulário.'],
+                ['Softr', 'Receber áudio', 'Um ficheiro de áudio entra pelo formulário.'],
                 ['Make', 'Orquestrar', 'O fluxo encaminha o áudio para transcrição e recebe o texto.'],
                 ['ChatGPT', 'Resumir', 'O modelo gera um resumo a partir do texto.'],
                 ['Airtable · Softr', 'Disponibilizar', 'A transcrição e o resumo ficam disponíveis na interface.'],
@@ -37,7 +38,6 @@ return [
         ],
         'newsletter' => [
             'title' => 'Newsletter',
-            'event' => 'issue.prepared',
             'steps' => [
                 ['Make', 'Recolher', 'O fluxo recolhe os artigos e as novidades da edição.'],
                 ['Make', 'Preparar edição', 'Os conteúdos ficam reunidos num rascunho.'],

@@ -1,5 +1,6 @@
 <x-layout :profile="$profile">
-    <section class="signal-hero">
+    <section class="signal-hero" data-signal-hero>
+        @include('parts.signal-backdrop')
         <div class="signal-intro">
             <p class="signal-location">{{ $profile->display_name }} <span>·</span> {{ $profile->text('location') }}</p>
             <h1>{{ __('home.role') }}<span>Microsoft Dynamics 365</span></h1>

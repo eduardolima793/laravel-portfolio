@@ -5,12 +5,11 @@ return [
     'role' => 'Software engineer',
     'intro' => 'In my current role, I design and develop solutions for Dynamics 365 Customer Service and Marketing, connecting processes, data and events to Azure services. I have also worked with Dynamics 365 Sales in my career.',
     'tools' => 'Technologies and tools',
-    'diagram' => 'Example CRM and cloud architecture',
+    'diagram' => 'CRM and cloud architecture',
     'reference' => 'What is Microsoft Power Platform?',
     'model_driven' => 'Model-driven apps',
     'events' => 'Events · APIs · Integrations',
     'workflow' => 'How it works',
-    'example' => 'Illustrative business process. A change in a model-driven app can raise an event, trigger an approval and send work to Azure.',
     'steps' => [
         'intake' => 'Record a service request and track the case in the CRM.',
         'rules' => 'Validate data and apply business rules when the record changes.',

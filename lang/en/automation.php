@@ -2,9 +2,12 @@
 
 return [
     'lead' => 'I design and build CRM solutions, automations and event-driven integrations with Dynamics 365, Power Platform and Azure.',
-    'title' => 'From signal to action',
+    'title' => 'Integration map',
+    'theme_light' => 'Switch to light mode',
+    'theme_dark' => 'Switch to dark mode',
+    'motion_pause' => 'Pause background animation',
+    'motion_resume' => 'Resume background animation',
     'scenario' => 'Automation scenario',
-    'demo' => 'Simulation with sample data',
     'run' => 'Run workflow',
     'pause' => 'Pause',
     'resume' => 'Resume',
@@ -17,7 +20,6 @@ return [
     'flows' => [
         'crm' => [
             'title' => 'CRM and Azure',
-            'event' => 'case.created',
             'steps' => [
                 ['Dynamics 365', 'Request received', 'A support request arrives in Dynamics 365 Customer Service.'],
                 ['Dataverse · C#', 'Validate data', 'A plugin validates the fields before emitting the event.'],
@@ -27,9 +29,8 @@ return [
         ],
         'transcription' => [
             'title' => 'Transcription and AI',
-            'event' => 'audio.uploaded',
             'steps' => [
-                ['Softr', 'Receive audio', 'A sample audio file enters through the form.'],
+                ['Softr', 'Receive audio', 'An audio file enters through the form.'],
                 ['Make', 'Orchestrate', 'The workflow routes the audio for transcription and receives the text.'],
                 ['ChatGPT', 'Summarise', 'The model generates a summary from the transcript.'],
                 ['Airtable · Softr', 'Make available', 'The transcript and summary become available in the interface.'],
@@ -37,7 +38,6 @@ return [
         ],
         'newsletter' => [
             'title' => 'Newsletter',
-            'event' => 'issue.prepared',
             'steps' => [
                 ['Make', 'Collect', 'The workflow collects articles and updates for the issue.'],
                 ['Make', 'Prepare the issue', 'The content is assembled in a draft.'],

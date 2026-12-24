@@ -1,0 +1,73 @@
+html[data-theme=dark] { color-scheme: dark; }
+html[data-theme=light] { color-scheme: light; }
+
+.site-actions { display: flex; align-items: center; gap: clamp(.55rem, 1.8vw, 1.35rem); }
+.theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 2.45rem;
+    height: 2.45rem;
+    border: 1px solid currentColor;
+    border-radius: .55rem;
+    color: inherit;
+}
+.theme-toggle[hidden], [data-theme=dark] .theme-moon, [data-theme=light] .theme-sun { display: none; }
+
+[data-theme=dark] body:not(.home-shell) {
+    background: #101923;
+    color: #edf4ff;
+}
+[data-theme=dark] body:not(.home-shell) :is(p, .language a, .language span, .dates) { color: #b7c8db; }
+[data-theme=dark] body:not(.home-shell) :is(.brand span, .language strong, .label, .textlink, .profile-link, .desktop [aria-current], a:hover) { color: #8be6d6; }
+[data-theme=dark] body:not(.home-shell) :is(header, footer, .band, .row, .mobile nav, .mobile nav a) { border-color: #3b5064; }
+[data-theme=dark] body:not(.home-shell) .mobile nav { background: #182635; }
+[data-theme=dark] body:not(.home-shell) .mobile i { background: #edf4ff; }
+[data-theme=dark] body:not(.home-shell) :is(.skills-group, .project-workflow, .prose pre) { background: #172635; border-color: #456078; }
+[data-theme=dark] body:not(.home-shell) .skills-group li { background: #142031; border-color: #496781; color: #d3e4f6; }
+[data-theme=dark] body:not(.home-shell) :is(.prose a, form a) { color: #a7f2e7; }
+[data-theme=dark] body:not(.home-shell) :is(input:not([type=checkbox]), textarea) { background: #0c1521; border-color: #6d8499; color: #edf4ff; }
+[data-theme=dark] body:not(.home-shell) [role=status] { background: #234541; color: #c6f5e8; }
+[data-theme=dark] body:not(.home-shell) [role=alert] { background: #442623; color: #ffd0c7; }
+[data-theme=dark] body:not(.home-shell) .error { color: #ffb7ab; }
+[data-theme=dark] body:not(.home-shell) .skip { background: #294762; color: #fff; }
+[data-theme=dark] :focus-visible { outline-color: #91eee0; }
+
+[data-theme=light] .home-shell {
+    --signal-surface: #eef4fa;
+    --signal-panel: #f7fbff;
+    --signal-text: #14243a;
+    --signal-muted: #405772;
+    --signal-accent: #056871;
+    --signal-line: #b5c8db;
+    background: radial-gradient(ellipse at 74% -7%, #d7edff 0, transparent 47%), var(--signal-surface);
+}
+[data-theme=light] .signal-backdrop { opacity: .63; }
+[data-theme=light] .signal-backdrop-packets { stroke: #1c799a; }
+[data-theme=light] .signal-backdrop-junctions { fill: #487fa6; }
+[data-theme=light] .workflow-console { background: #f5faff; border-color: #8faac7; box-shadow: 0 1.25rem 3.8rem #45678729; }
+[data-theme=light] .workflow-signal { background: #0e8498; }
+[data-theme=light] .workflow-scenarios { background: #e9f2fb; }
+[data-theme=light] .workflow-scenarios button { color: #2a496b; border-color: #90acce; }
+[data-theme=light] .workflow-scenarios button[aria-pressed=true] { color: #075b65; border-color: #278b94; background: #d3f0ee; }
+[data-theme=light] .workflow-stage {
+    background: radial-gradient(ellipse at 50% 45%, #cbdff6, transparent 71%),
+        radial-gradient(#8baaca .65px, transparent .65px) 0 0 / 15px 15px,
+        #e6eff9;
+}
+[data-theme=light] .workflow-wire-bed { stroke: #557a9b; }
+[data-theme=light] .workflow-branch { stroke: #839db8; }
+[data-theme=light] .workflow-wire-ambient, [data-theme=light] .workflow-wire.is-live { stroke: #007a86; }
+[data-theme=light] .workflow-wire.is-passed { stroke: #126d79; }
+[data-theme=light] .workflow-static-node, [data-theme=light] .workflow-node { background: #f7fbff; border-color: #7494b6; color: #243f5c; box-shadow: 0 4px 12px #43699139; }
+[data-theme=light] .workflow-node-port { border-color: #17828e; }
+[data-theme=light] .workflow-node[aria-current=step] { background: #dcf4f1; color: #09575d; border-color: #17828e; }
+[data-theme=light] .workflow-flow[data-mode=review] .workflow-node[aria-current=step] { background: #f9edd8; color: #6c4614; border-color: #ad7432; }
+[data-theme=light] .workflow-copy strong { color: #1c3656; }
+[data-theme=light] .workflow-copy p { color: #405772; }
+[data-theme=light] .workflow-run { background: #086c75; border-color: #086c75; color: #fff; }
+[data-theme=light] .home-shell .workflow-run:hover { background: #075960; color: #fff; }
+[data-theme=light] .workflow-flow[data-mode=review] .workflow-run { background: #815522; border-color: #815522; }
+[data-theme=light] .signal-project, [data-theme=light] .signal-project:hover, [data-theme=light] .signal-project:focus-within { background: radial-gradient(ellipse at 95% 0, #e0edf9, transparent 80%), var(--signal-panel); }
+[data-theme=light] .signal-project li { border-color: #a3bad0; color: #304c69; }
+[data-theme=light] .home-shell .mobile nav { background: #e9f1fb; }
+[data-theme=light] .home-shell .mobile nav a { border-color: #b5c8db; }

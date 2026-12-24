@@ -5,12 +5,11 @@ return [
     'role' => 'Softwareentwickler',
     'intro' => 'In meiner aktuellen Rolle entwerfe und entwickle ich Lösungen für Dynamics 365 Customer Service und Marketing. Dabei verbinde ich Prozesse, Daten und Ereignisse mit Azure-Diensten. Im Laufe meiner Laufbahn habe ich auch mit Dynamics 365 Sales gearbeitet.',
     'tools' => 'Technologien und Werkzeuge',
-    'diagram' => 'Beispielarchitektur für CRM und Cloud',
+    'diagram' => 'CRM- und Cloud-Architektur',
     'reference' => 'Was ist Microsoft Power Platform?',
     'model_driven' => 'Modellgesteuerte Apps',
     'events' => 'Ereignisse · APIs · Integrationen',
     'workflow' => 'So funktioniert es',
-    'example' => 'Beispielprozess. Eine Änderung in einer modellgesteuerten App kann ein Ereignis auslösen, eine Genehmigung starten und Arbeit an Azure weiterleiten.',
     'steps' => [
         'intake' => 'Eine Serviceanfrage erfassen und den Fall im CRM verfolgen.',
         'rules' => 'Daten prüfen und bei Änderungen die Geschäftsregeln anwenden.',

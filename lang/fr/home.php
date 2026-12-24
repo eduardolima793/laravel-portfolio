@@ -5,12 +5,11 @@ return [
     'role' => 'Ingénieur logiciel',
     'intro' => 'Dans mon poste actuel, je conçois et développe des solutions pour Dynamics 365 Customer Service et Marketing en reliant les processus, les données et les événements à des services Azure. J’ai également travaillé avec Dynamics 365 Sales au cours de mon parcours.',
     'tools' => 'Technologies et outils',
-    'diagram' => 'Exemple d’architecture CRM et cloud',
+    'diagram' => 'Architecture CRM et cloud',
     'reference' => 'Qu’est-ce que Microsoft Power Platform ?',
     'model_driven' => 'Applications pilotées par modèle',
     'events' => 'Événements · API · Intégrations',
     'workflow' => 'Comment ça marche',
-    'example' => 'Exemple de processus métier. Une modification dans une application pilotée par modèle peut déclencher un événement, une approbation et un traitement dans Azure.',
     'steps' => [
         'intake' => 'Enregistrer une demande de service et suivre le dossier dans le CRM.',
         'rules' => 'Valider les données et appliquer les règles métier lors de la mise à jour.',

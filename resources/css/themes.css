@@ -43,11 +43,6 @@ html[data-theme=light] { color-scheme: light; --site-light-surface: #f7fafc; }
     --signal-line: #b5c8db;
 }
 [data-theme=light] .site-shell, [data-theme=light] .site-shell .mobile nav { background: var(--site-light-surface); }
-[data-theme=light] .integration-map {
-    border-color: #9ab5cf;
-    box-shadow: 0 12px 32px #2b52731c;
-    color: #1b3854;
-}
 [data-theme=light] .integration-map-cables { stroke: #668aa9; }
 [data-theme=light] .integration-map-packets { stroke: #037f87; }
 [data-theme=light] .integration-map-packets use { filter: drop-shadow(0 0 3px #45c5ba); }

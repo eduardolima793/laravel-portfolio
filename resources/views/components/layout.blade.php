@@ -32,6 +32,7 @@ $description=$name==='home'?__('home.intro'):($item?($item->text('seo_descriptio
 @vite(['resources/css/app.css', 'resources/js/theme.js'])
 </head>
 <body @class(['site-shell', 'home-shell' => $name === 'home'])>
+@include('parts.pulse-grid')
 <a href="#main" class="skip">{{ __('site.skip') }}</a>
 <header class="wrap flex items-center justify-between">
 <a class="brand flex items-center" href="{{ route('home',$locale) }}" aria-label="{{ $profile->display_name }} · {{ __('site.home') }}"><b aria-hidden="true">EL<span>.</span></b></a>
@@ -59,7 +60,6 @@ $description=$name==='home'?__('home.intro'):($item?($item->text('seo_descriptio
 </div>
 </header>
 <main id="main" class="wrap site-main">
-@include('parts.section-rail')
 {{ $slot }}
 </main>
 <footer class="wrap flex items-center flex-wrap gap-6">

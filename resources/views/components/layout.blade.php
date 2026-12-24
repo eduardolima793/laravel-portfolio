@@ -29,8 +29,11 @@ $description=$name==='home'?__('home.intro'):($item?($item->text('seo_descriptio
 @endforeach
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 @vite('resources/css/app.css')
+@if($name === 'home')
+    @vite('resources/js/workflow.js')
+@endif
 </head>
-<body>
+<body @class(['home-shell' => $name === 'home'])>
 <a href="#main" class="skip">{{ __('site.skip') }}</a>
 <header class="wrap flex items-center justify-between">
 <a class="brand flex items-center" href="{{ route('home',$locale) }}" aria-label="{{ $profile->display_name }} · {{ __('site.home') }}"><b aria-hidden="true">EL<span>.</span></b></a>

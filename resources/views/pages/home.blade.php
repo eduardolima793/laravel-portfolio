@@ -1,13 +1,12 @@
 <x-layout :profile="$profile">
-    <section class="signal-hero" data-signal-hero>
-        @include('parts.signal-backdrop')
+    <section class="signal-hero">
         <div class="signal-intro">
             <p class="signal-location">{{ $profile->display_name }} <span>·</span> {{ $profile->text('location') }}</p>
             <h1>{{ __('home.role') }}<span>Microsoft Dynamics 365</span></h1>
             <p>{{ __('automation.lead') }}</p>
             <a class="signal-cv" href="{{ route('cv', app()->getLocale()) }}">{{ __('site.resume') }} <x-arrow/></a>
         </div>
-        @include('parts.workflow')
+        @include('parts.integration-map')
     </section>
 
     @if($projects->isNotEmpty())
@@ -47,9 +46,5 @@
                 </article>
             @endforeach
         </div>
-        <details class="signal-architecture">
-            <summary>{{ __('automation.architecture') }}</summary>
-            @include('parts.microsoft-architecture')
-        </details>
     </section>
 </x-layout>

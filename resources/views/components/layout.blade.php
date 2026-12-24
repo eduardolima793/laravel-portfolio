@@ -30,11 +30,9 @@ $description=$name==='home'?__('home.intro'):($item?($item->text('seo_descriptio
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 @include('parts.theme-head')
 @vite(['resources/css/app.css', 'resources/js/theme.js'])
-@if($name === 'home')
-    @vite('resources/js/workflow.js')
-@endif
 </head>
-<body @class(['home-shell' => $name === 'home'])>
+<body @class(['site-shell', 'home-shell' => $name === 'home'])>
+@include('parts.signal-backdrop')
 <a href="#main" class="skip">{{ __('site.skip') }}</a>
 <header class="wrap flex items-center justify-between">
 <a class="brand flex items-center" href="{{ route('home',$locale) }}" aria-label="{{ $profile->display_name }} · {{ __('site.home') }}"><b aria-hidden="true">EL<span>.</span></b></a>
@@ -49,6 +47,11 @@ $description=$name==='home'?__('home.intro'):($item?($item->text('seo_descriptio
     data-light="{{ __('automation.theme_light') }}" data-dark="{{ __('automation.theme_dark') }}" hidden>
     <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>
     <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="19" height="19" aria-hidden="true"><path d="M20.7 14.2A8.8 8.8 0 0 1 9.8 3.3 8.9 8.9 0 1 0 20.7 14.2Z"/></svg>
+</button>
+<button type="button" class="motion-toggle" data-motion-toggle
+    data-pause="{{ __('automation.motion_pause') }}" data-play="{{ __('automation.motion_resume') }}" hidden>
+    <svg class="motion-pause" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg>
+    <svg class="motion-play" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l11 7-11 7z"/></svg>
 </button>
 <details class="mobile"><summary aria-label="{{ __('site.menu') }}"><i></i><i></i></summary>
 <nav aria-label="{{ __('site.menu') }}">

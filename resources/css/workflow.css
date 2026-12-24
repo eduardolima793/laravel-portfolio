@@ -7,7 +7,6 @@
     --signal-line: #29394b;
     background: radial-gradient(ellipse at 74% -7%, #1a2841 0, transparent 43%), var(--signal-surface);
     color: var(--signal-text);
-    overflow-x: clip;
 }
 
 .home-shell .wrap { width: min(91%, 1420px); }
@@ -22,8 +21,6 @@
 .home-shell footer .profile-link { color: var(--signal-text); }
 
 .signal-hero {
-    position: relative;
-    isolation: isolate;
     display: grid;
     grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
     align-items: center;
@@ -31,15 +28,33 @@
     padding-block: clamp(2.6rem, 4.7vw, 5rem);
 }
 
-.signal-backdrop { position: absolute; z-index: -1; top: 0; left: 50%; width: 100vw; height: 100%; transform: translateX(-50%); pointer-events: none; opacity: .48; }
-.signal-backdrop pattern path { stroke: var(--signal-line); opacity: .65; }
+.site-shell {
+    isolation: isolate;
+    --backdrop-dots: #6083a350;
+    --backdrop-cables: #628bb552;
+    --backdrop-packets: #77f3e7ae;
+}
+[data-theme=light] .site-shell {
+    --backdrop-dots: #608bbd49;
+    --backdrop-cables: #386eaa52;
+    --backdrop-packets: #158795ae;
+}
+.signal-backdrop {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+.signal-backdrop pattern circle { fill: var(--backdrop-dots); }
 .signal-backdrop-cables, .signal-backdrop-packets { fill: none; }
-.signal-backdrop-cables { stroke: #516e90; stroke-width: 1.2; opacity: .7; }
-.signal-backdrop-packets { stroke: #73e5df; stroke-width: 2; stroke-dasharray: 6 94; }
-.signal-backdrop-packets use { animation: ambient-signal 8s linear infinite; }
-.signal-backdrop-packets use:nth-child(2) { animation-delay: -3.2s; animation-duration: 10s; }
-.signal-backdrop-packets use:nth-child(3) { animation-delay: -5.7s; animation-duration: 12s; }
-.signal-backdrop-junctions { fill: #a4eadf; opacity: .66; }
+.signal-backdrop-cables { stroke: var(--backdrop-cables); stroke-width: 1.15; }
+.signal-backdrop-packets { stroke: var(--backdrop-packets); stroke-width: 2; stroke-dasharray: 4 96; }
+.signal-backdrop-packets use { animation: ambient-signal 12s linear infinite; }
+.signal-backdrop-packets use:nth-child(2) { animation-delay: -3.2s; animation-duration: 15s; }
+.signal-backdrop-packets use:nth-child(3) { animation-delay: -8.7s; animation-duration: 17s; }
+.signal-backdrop-packets use:nth-child(4) { animation-delay: -12s; animation-duration: 20s; }
 
 .signal-intro h1 {
     margin: 1.4rem 0 1.7rem;
@@ -65,103 +80,91 @@
 .signal-cv { margin-top: 1.6rem; padding: .8rem 1rem; border: 1px solid #3c526a; border-radius: .45rem; }
 .signal-cv svg, .signal-link svg { color: var(--signal-accent); }
 
-.workflow-console {
-    min-width: 0;
-    border: 1px solid #364a62;
-    border-radius: 1rem;
-    background: #101927;
-    box-shadow: 0 1.6rem 5rem #0006, 0 0 5.5rem #4071dc12;
-    overflow: hidden;
-}
-
-.workflow-console [hidden] { display: none !important; }
-.workflow-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: .45rem 1rem;
-    padding: .9rem clamp(.8rem, 2.4vw, 1.3rem);
-    border-bottom: 1px solid var(--signal-line);
-}
-
-.workflow-bar h2 { display: flex; align-items: center; gap: .65rem; font-size: 1rem; letter-spacing: -.025em; }
-.workflow-signal { width: .44rem; height: .44rem; border-radius: 50%; background: var(--signal-accent); box-shadow: 0 0 .75rem #69f7ecb0; }
-.motion-toggle { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 1px solid var(--signal-line); border-radius: .4rem; color: var(--signal-muted); }
-.motion-play, [data-motion=paused] .motion-pause { display: none; }
-[data-motion=paused] .motion-play { display: block; }
-.workflow-scenarios { display: flex; flex-wrap: wrap; gap: .45rem; padding: .75rem clamp(.8rem, 2.4vw, 1.3rem); background: #0f1723; }
-.workflow-scenarios button, .workflow-run { min-height: 2.55rem; border: 1px solid #3a4b60; border-radius: .38rem; padding: .36rem .68rem; font-size: .77rem; font-weight: 650; }
-.workflow-scenarios button { color: #c6d3e2; }
-.workflow-scenarios button[aria-pressed=true] { border-color: #69bfb7; color: #a1fff1; background: #153136; }
-.workflow-stage {
+.integration-map {
     position: relative;
-    isolation: isolate;
-    aspect-ratio: 2.48;
-    min-height: 15.8rem;
-    background: radial-gradient(ellipse at 49% 45%, #2039589e, transparent 71%),
-        radial-gradient(#4c749e80 .65px, transparent .65px) 0 0 / 15px 15px,
-        #0b1420;
+    min-width: 0;
+    min-height: 21rem;
+    aspect-ratio: 1.84;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid #557590;
+    border-radius: .9rem;
+    background: radial-gradient(ellipse at 48% 52%, #183b52 0, transparent 70%),
+        radial-gradient(#4b7f9c77 .65px, transparent .65px) 0 0 / 14px 14px,
+        #0e1c2b;
+    box-shadow: 0 22px 54px #04091555, inset 0 0 0 4px #a5e1f008;
+    color: #e6f4ff;
 }
-.workflow-wires { position: absolute; inset: 0; width: 100%; height: 100%; }
-.workflow-wires :is(path, use) { fill: none; }
-.workflow-wire-bed { stroke: #6d8eab; stroke-width: 1.9; }
-.workflow-branch { stroke: #44617e; stroke-width: 1.05; }
-.workflow-wire-ambient { stroke: #79f7eb; stroke-width: 2.8; stroke-dasharray: 8 92; animation: ambient-signal 2.9s linear infinite; filter: drop-shadow(0 0 4px #67dacb); }
-.workflow-wire-ambient:nth-of-type(5) { animation-delay: -.95s; stroke: #8db4ff; }
-.workflow-wire-ambient:nth-of-type(8) { animation-delay: -1.9s; }
-.workflow-wire { stroke: #bcfffb; stroke-width: 4; opacity: 0; }
-.workflow-wire.is-passed { stroke: #a0ffeb; opacity: .63; }
-.workflow-wire.is-live { opacity: 1; stroke-dasharray: 21 79; animation: travel-signal 1.12s linear both; filter: drop-shadow(0 0 1px #baffef) drop-shadow(0 0 7px #64fce7); }
-[data-motion=paused] :is(.signal-backdrop-packets use, .workflow-wire-ambient) { animation-play-state: paused; }
+.integration-map-lines, .integration-map-nodes { position: absolute; inset: 0; width: 100%; height: 100%; }
+.integration-map-lines { pointer-events: none; }
+.integration-map-lines :is(path, use) { fill: none; }
+.integration-map-cables { stroke: #547b9c; stroke-width: 1.7; }
+.integration-map-packets { stroke: #95fff3; stroke-width: 3; stroke-dasharray: 13 87; }
+.integration-map-packets use { animation: integration-signal 4.4s linear infinite; filter: drop-shadow(0 0 4px #61e6d9); }
+.integration-map-packets use:nth-child(2) { animation-delay: .85s; }
+.integration-map-packets use:nth-child(3) { animation-delay: 1.7s; }
+.integration-map-packets use:nth-child(4) { animation-delay: 2.55s; }
+.integration-map-packets use:nth-child(n+5) { animation-delay: 3.4s; }
+.integration-map-packets use:nth-child(5) { stroke: #9ab7fa; }
+.integration-map-packets use:nth-child(7) { stroke: #b7caff; }
 
 @keyframes ambient-signal {
     from { stroke-dashoffset: 100; }
     to { stroke-dashoffset: 0; }
 }
-
-@keyframes travel-signal {
+@keyframes integration-signal {
     0% { opacity: 0; stroke-dashoffset: 100; }
-    12%, 86% { opacity: 1; }
-    100% { opacity: 0; stroke-dashoffset: 0; }
+    3%, 18% { opacity: 1; }
+    22%, 100% { opacity: 0; stroke-dashoffset: 0; }
 }
+[data-motion=paused] :is(.signal-backdrop-packets use, .integration-map-packets use) { animation-play-state: paused; }
 
-.workflow-steps { position: absolute; inset: 0; display: grid; grid-template: repeat(3, 1fr) / repeat(6, minmax(0, 1fr)); margin: 0; }
-.workflow-steps li { min-width: 0; display: grid; place-items: center; padding-inline: .35rem; }
-.workflow-steps li:nth-child(1) { grid-area: 2 / 1 / 3 / 3; }
-.workflow-steps li:nth-child(2) { grid-area: 1 / 3 / 2 / 5; }
-.workflow-steps li:nth-child(3) { grid-area: 2 / 5 / 3 / 7; }
-.workflow-steps li:nth-child(4) { grid-area: 3 / 3 / 4 / 5; }
-.workflow-static-node, .workflow-node {
+.integration-map-nodes {
+    display: grid;
+    grid-template: repeat(4, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+    margin: 0;
+    list-style: none;
+}
+.integration-map-nodes li { display: grid; min-width: 0; place-items: center; padding-inline: .5rem; }
+.integration-map-nodes [data-node=event] { grid-area: 1 / 1; }
+.integration-map-nodes [data-node=bus] { grid-area: 1 / 2; }
+.integration-map-nodes [data-node=trigger] { grid-area: 1 / 3; }
+.integration-map-nodes [data-node=crm] { grid-area: 2 / 2; }
+.integration-map-nodes [data-node=data] { grid-area: 3 / 2; }
+.integration-map-nodes [data-node=plugin] { grid-area: 4 / 1; }
+.integration-map-nodes [data-node=automation] { grid-area: 4 / 2; }
+.integration-map-nodes [data-node=outbound] { grid-area: 4 / 3; }
+.integration-node {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: clamp(.28rem, 1vw, .65rem);
-    width: min(100%, 12.5rem);
+    gap: clamp(.3rem, 1.2vw, .65rem);
+    width: min(100%, 12rem);
     min-height: 3.1rem;
-    padding: .5rem .3rem;
-    border: 1px solid #556f8c;
+    padding: .5rem;
+    color: #e0efff;
+    background: #192e43;
+    border: 1px solid #607c98;
     border-radius: .5rem;
-    background: #152338;
-    color: #d3e2f5;
-    box-shadow: 0 5px 16px #060e1973;
-    font-size: clamp(.67rem, 1.18vw, .88rem);
-    line-height: 1.23;
+    box-shadow: 0 5px 16px #04102180;
+    font-size: clamp(.72rem, 1.28vw, .9rem);
+    font-weight: 650;
+    line-height: 1.15;
+    text-align: center;
 }
-.workflow-node img { flex: 0 0 auto; width: clamp(1rem, 2vw, 1.48rem); height: auto; }
-.workflow-node strong, .workflow-node small { display: block; }
-.workflow-node small { margin-top: .2rem; font-size: .73em; color: inherit; opacity: .83; }
-.workflow-node-port { width: .65rem; height: .65rem; flex: 0 0 .65rem; border: 1px solid #7edbd8; border-radius: .16rem; box-shadow: inset 0 0 6px #7edbd840; transform: rotate(45deg); }
-.workflow-node[aria-current=step] { background: #153a3e; border-color: #6bf3d7; color: #c0fff0; box-shadow: inset 0 0 .9rem #75f9e221; }
-.workflow-node.is-passed { border-color: #426d70; color: #b6e5df; }
-.workflow-flow[data-mode=review] .workflow-node[aria-current=step] { background: #392e1b; border-color: #eab96d; color: #ffe2b2; }
-.workflow-details { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .7rem 1rem; align-items: center; min-height: 5.8rem; border-top: 1px solid var(--signal-line); padding: .8rem clamp(.8rem, 2.4vw, 1.3rem); }
-.workflow-copy strong { color: #edf5fd; font-size: .88rem; font-weight: 680; }
-.workflow-copy p { margin: .15rem 0; color: #afc1d5; font-size: .78rem; line-height: 1.44; }
-.workflow-complete { display: inline-block; color: var(--signal-accent); font-size: .71rem; }
-.workflow-run { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; align-self: center; color: #091a21; background: #8ff1e3; border-color: #8ff1e3; }
-.home-shell .workflow-run:hover { color: #091a21; background: #c8fff7; }
-.workflow-flow[data-mode=review] .workflow-run { background: #f1c77f; border-color: #f1c77f; }
+.integration-node img { flex: 0 0 auto; width: clamp(1.05rem, 2.15vw, 1.5rem); height: auto; }
+.integration-node-mark {
+    flex: 0 0 .65rem;
+    width: .65rem;
+    height: .65rem;
+    transform: rotate(45deg);
+    border: 1px solid #83d8e6;
+    border-radius: .15rem;
+    background: #164b57;
+    box-shadow: 0 0 .5rem #8be2e933;
+}
+[data-node=event] .integration-node { color: #c4fff3; background: #18434b; border-color: #59bdb2; }
+[data-node=crm] .integration-node, [data-node=data] .integration-node { border-color: #709fc2; background: #203d55; }
 
 .signal-projects, .signal-practice { border-top: 1px solid var(--signal-line); padding-block: clamp(2.6rem, 5.7vw, 6rem); }
 .signal-section-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .75rem; margin-bottom: clamp(1.3rem, 2.8vw, 2.4rem); }
@@ -179,10 +182,6 @@
 .signal-practice-grid article { border-top: 2px solid #466478; padding: 1rem .1rem; }
 .signal-practice-grid h3 { font-size: 1.2rem; }
 .signal-practice-grid small { display: block; margin-top: .8rem; color: var(--signal-accent); font-size: .75rem; }
-.signal-architecture { width: min(100%, 41rem); margin-top: 1.8rem; }
-.signal-architecture summary { color: var(--signal-accent); }
-.signal-architecture .architecture-hero { margin-top: .85rem; color: #15252e; }
-.signal-architecture .architecture-hero a:hover { color: #305343; }
 
 @media (max-width: 1050px) {
     .signal-hero { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 2rem; }
@@ -198,19 +197,18 @@
 @media (max-width: 760px) {
     .signal-hero, .signal-project-grid { grid-template-columns: minmax(0, 1fr); }
     .signal-intro h1 { font-size: clamp(2.65rem, 10.1vw, 4.9rem); }
-    .workflow-stage { aspect-ratio: 2.15; }
 }
 
 @media (max-width: 420px) {
-    .workflow-node { flex-direction: column; min-height: 4rem; }
-    .workflow-stage { min-height: 17rem; }
-    .workflow-details { grid-template-columns: minmax(0, 1fr); }
-    .workflow-run { justify-self: start; }
     .signal-practice-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
+@media (max-width: 440px) {
+    .integration-map { min-height: 20rem; }
+    .integration-map-nodes li { padding-inline: .28rem; }
+    .integration-node { flex-direction: column; min-height: 3.35rem; padding: .35rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-    :is(.signal-backdrop-packets use, .workflow-wire-ambient, .workflow-wire.is-live) { animation: none !important; }
-    .signal-backdrop-packets, .workflow-wire-ambient { opacity: 0; }
-    .workflow-wire.is-live { stroke-dasharray: none; }
+    .signal-backdrop-packets, .integration-map-packets { display: none; }
 }

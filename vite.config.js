@@ -3,7 +3,7 @@ import laravel from 'laravel-vite-plugin';
 import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
     plugins: [
-        laravel({ input: ['resources/css/app.css', 'resources/js/theme.js', 'resources/js/workflow.js'], refresh: true }),
+        laravel({ input: ['resources/css/app.css', 'resources/js/theme.js'], refresh: true }),
         tailwindcss(),
     ],
 });

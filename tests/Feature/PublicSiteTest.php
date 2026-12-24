@@ -96,12 +96,16 @@ class PublicSiteTest extends TestCase
             ->assertDontSee('/en/projects/featured-example-5');
     }
 
-    public function test_about_links_to_published_case_studies_and_keeps_drafts_private(): void
+    public function test_about_links_to_the_cv_and_leaves_case_studies_in_projects(): void
     {
         Project::factory()->create(['slug' => 'jarvis', 'status' => 'published']);
         Project::factory()->create(['slug' => 'pharmaceutical-bi-interface', 'status' => 'draft']);
 
         $this->get('/en/about')->assertOk()
+            ->assertSee('/en/cv')
+            ->assertDontSee('/en/projects/jarvis')
+            ->assertDontSee('/en/projects/pharmaceutical-bi-interface');
+        $this->get('/en/projects')->assertOk()
             ->assertSee('/en/projects/jarvis')
             ->assertDontSee('/en/projects/pharmaceutical-bi-interface');
         $this->get('/en/cv')->assertOk()->assertDontSee('/en/projects/jarvis');

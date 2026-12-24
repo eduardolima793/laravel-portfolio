@@ -4,7 +4,6 @@ namespace App\Mail;
 
 use App\Models\ContactMessage;
 use Illuminate\Mail\Mailable;
-use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 
@@ -14,7 +13,7 @@ class ContactReceived extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(replyTo: [new Address($this->contact->email)], subject: 'Website · New contact');
+        return new Envelope(subject: 'Portefólio · Novo contacto #'.$this->contact->getKey());
     }
 
     public function content(): Content

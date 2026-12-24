@@ -15,13 +15,19 @@ class ContactTest extends TestCase
 
     private array $data = ['name' => 'Example', 'email' => 'visitor@example.test', 'subject' => 'Question', 'message' => 'Example message', 'privacy' => '1'];
 
-    public function test_submission_persists_and_sets_reply_to(): void
+    public function test_submission_persists_and_sends_a_notice_without_visitor_details(): void
     {
         config(['mail.contact_recipient' => 'recipient@example.test']);
         Mail::fake();
         $this->post('/pt/contact', $this->data)->assertRedirect('/pt/contact')->assertSessionHas('received');
         $this->assertDatabaseHas('contact_messages', ['notification_status' => 'sent']);
-        Mail::assertSent(ContactReceived::class, fn (ContactReceived $mail): bool => $mail->hasTo('recipient@example.test') && $mail->hasReplyTo('visitor@example.test'));
+        Mail::assertSent(ContactReceived::class, function (ContactReceived $mail): bool {
+            $mail->assertSeeInText('/admin/contact-messages')
+                ->assertDontSeeInText($this->data['message'])
+                ->assertDontSeeInText($this->data['email']);
+
+            return $mail->hasTo('recipient@example.test') && $mail->envelope()->replyTo === [];
+        });
     }
 
     public function test_abuse_and_localisation(): void

@@ -11,22 +11,9 @@
 @endforeach
 @if(request()->routeIs('cv')&&$profile->cv_approved&&$profile->cv_public_path&&Storage::disk('local')->exists($profile->cv_public_path))
 <a class="button mt-6" href="{{ route('media',[app()->getLocale(),'cv',$profile->id]) }}">{{ __('site.download') }} <x-arrow/></a>
+@elseif(request()->routeIs('about'))
+<a class="textlink" href="{{ route('cv',app()->getLocale()) }}">{{ __('site.resume') }} <x-arrow/></a>
 @endif</div></section>
-@if(isset($aboutProjects) && $aboutProjects->isNotEmpty())
-    <section class="band featured-projects" aria-labelledby="about-projects-title">
-        <div class="featured-projects-heading">
-            <h2 id="about-projects-title">{{ __('home.about_studies') }}</h2>
-        </div>
-        <div class="featured-projects-grid">
-            @foreach($aboutProjects as $project)
-                <article class="featured-project">
-                    <h3><a href="{{ route('project', [app()->getLocale(), $project->slug]) }}">{{ $project->text('title') }} <x-arrow/></a></h3>
-                    <p>{{ $project->text('summary') }}</p>
-                </article>
-            @endforeach
-        </div>
-    </section>
-@endif
 @isset($jobs)<section class="band"><h2>{{ __('site.experience') }}</h2>@include('parts.jobs')</section>@endisset
 @if($skills->count())
 <section class="band skills-section" aria-labelledby="skills-heading">

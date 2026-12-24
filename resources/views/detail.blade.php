@@ -5,6 +5,7 @@
 <p class="dates">{{ $article?$item->published_at->translatedFormat('j M Y'):implode(' · ',$item->technologies??[]) }}</p>
 @if($item->cover_path)<img class="cover" src="{{ route('media',[app()->getLocale(),request()->route()->getName(),$item->id]) }}" alt="">@endif
 <p class="statement">{{ $item->text($article?'excerpt':'summary') }}</p>
+<div class="prose">{!! $content['html'] !!}</div>
 @if($content['steps'])
 <figure class="project-workflow" aria-labelledby="workflow-title">
     <figcaption><h2 id="workflow-title">{{ __('home.workflow') }}</h2></figcaption>
@@ -15,7 +16,6 @@
     </ol>
 </figure>
 @endif
-<div class="prose">{!! $content['html'] !!}</div>
 @if($item->attachment_path)
 <p><a class="textlink" href="{{ route('media',[app()->getLocale(),$article?'article-pdf':'project-pdf',$item->id]) }}">{{ __('site.attachment') }} <x-arrow/></a></p>
 @endif

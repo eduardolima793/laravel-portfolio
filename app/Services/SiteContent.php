@@ -22,29 +22,19 @@ class SiteContent
     }
 
     /**
-     * @return array{jobs: Collection<int, Experience>, projects: Collection<int, Project>, posts: Collection<int, Post>}
+     * @return Collection<int, Project>
      */
-    public function home(string $locale): array
+    public function featuredProjects(string $locale): Collection
     {
-        return [
-            'jobs' => Experience::visible()->limit(2)->get(),
-            'projects' => $this->projectQuery($locale)->where('featured', true)->limit(4)->get(),
-            'posts' => $this->postQuery($locale)->limit(3)->get(),
-        ];
+        return $this->projectQuery($locale)->where('featured', true)->limit(4)->get();
     }
 
     /**
-     * @return array{skills: GroupedCollection<string, Collection<int, Skill>>, education: Collection<int, Education>, certificates: Collection<int, Certification>, aboutProjects: Collection<int, Project>}
+     * @return array{skills: GroupedCollection<string, Collection<int, Skill>>, education: Collection<int, Education>, certificates: Collection<int, Certification>}
      */
     public function about(string $locale): array
     {
-        return [
-            ...$this->profileDetails($locale),
-            'aboutProjects' => Project::published($locale)
-                ->whereIn('slug', ['jarvis', 'pharmaceutical-bi-interface'])
-                ->orderBy('sort_order')
-                ->get(),
-        ];
+        return $this->profileDetails($locale);
     }
 
     /**

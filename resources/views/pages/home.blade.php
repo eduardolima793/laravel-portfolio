@@ -4,11 +4,6 @@
 <div class="location">{{ $profile->display_name }} · {{ $profile->text('location') }}</div>
 <h1>{{ __('home.role') }}<span>Microsoft Dynamics 365</span></h1>
 <p>{{ __('home.intro') }}</p>
-<div class="flex flex-wrap gap-3">
-<a class="button" href="{{ route('experience',app()->getLocale()) }}">{{ __('site.experience') }} <x-arrow/></a>
-<a class="button secondary" href="{{ route('cv',app()->getLocale()) }}">{{ __('site.resume') }} <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2h8l4 4v12H4zM11 2v5h5M7 10h6M7 13h5"/></svg></a>
-</div>
-<div class="hero-social">@include('parts.social')</div>
 </div>
 <figure class="architecture-hero">
     <figcaption>{{ __('home.diagram') }}</figcaption>
@@ -80,22 +75,4 @@
         @endforeach
     </div>
 </section>
-<section class="band engineering-example" aria-labelledby="example-title">
-    <div>
-        <h2 id="example-title">{{ __('home.diagram') }}</h2>
-        <p>{{ __('home.example') }}</p>
-        <a class="textlink" href="{{ route('experience', app()->getLocale()) }}">{{ __('site.all') }} <x-arrow/></a>
-    </div>
-    <ol class="engineering-flow">
-        @foreach(['intake' => 'Dynamics 365', 'rules' => 'Dataverse · C#', 'automation' => 'Power Automate', 'integration' => 'Azure Service Bus · Functions'] as $step => $tool)
-            <li><div><strong>{{ $tool }}</strong><p>{{ __('home.steps.'.$step) }}</p></div></li>
-        @endforeach
-    </ol>
-</section>
-<section class="split band"><h2 class="label">{{ __('site.intro') }}</h2>
-<div><p class="statement">{{ Str::before($profile->text('bio'), "\n") }}</p>
-<a class="textlink" href="{{ route('about',app()->getLocale()) }}">{{ __('site.more') }} <x-arrow/></a></div>
-</section>
-@if($jobs->count())<section class="band"><h2>{{ __('site.recent') }}</h2>@include('parts.jobs')<a class="textlink" href="{{ route('experience',app()->getLocale()) }}">{{ __('site.all') }} <x-arrow/></a></section>@endif
-@if($posts->count())<section class="band"><h2>{{ __('site.latest') }}</h2>@include('parts.posts')</section>@endif
 </x-layout>

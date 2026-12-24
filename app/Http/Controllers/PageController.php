@@ -11,7 +11,7 @@ class PageController extends Controller
 
     public function home(string $locale): View
     {
-        return $this->render('home', $this->content->home($locale));
+        return $this->render('home', ['projects' => $this->content->featuredProjects($locale)]);
     }
 
     public function about(string $locale): View

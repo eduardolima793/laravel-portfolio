@@ -30,14 +30,14 @@
 
 .site-shell {
     isolation: isolate;
-    --backdrop-dots: #6083a350;
-    --backdrop-cables: #628bb552;
-    --backdrop-packets: #77f3e7ae;
+    --backdrop-track: #719abc4d;
+    --backdrop-point: #97c8de83;
+    --backdrop-pulse: #92f5ead1;
 }
 [data-theme=light] .site-shell {
-    --backdrop-dots: #608bbd49;
-    --backdrop-cables: #386eaa52;
-    --backdrop-packets: #158795ae;
+    --backdrop-track: #477fac56;
+    --backdrop-point: #2a71928a;
+    --backdrop-pulse: #247e9aba;
 }
 .signal-backdrop {
     position: fixed;
@@ -47,14 +47,16 @@
     height: 100%;
     pointer-events: none;
 }
-.signal-backdrop pattern circle { fill: var(--backdrop-dots); }
-.signal-backdrop-cables, .signal-backdrop-packets { fill: none; }
-.signal-backdrop-cables { stroke: var(--backdrop-cables); stroke-width: 1.15; }
-.signal-backdrop-packets { stroke: var(--backdrop-packets); stroke-width: 2; stroke-dasharray: 4 96; }
-.signal-backdrop-packets use { animation: ambient-signal 12s linear infinite; }
-.signal-backdrop-packets use:nth-child(2) { animation-delay: -3.2s; animation-duration: 15s; }
-.signal-backdrop-packets use:nth-child(3) { animation-delay: -8.7s; animation-duration: 17s; }
-.signal-backdrop-packets use:nth-child(4) { animation-delay: -12s; animation-duration: 20s; }
+.signal-backdrop-track, .signal-backdrop-pulse { fill: none; }
+.signal-backdrop-track { stroke: var(--backdrop-track); stroke-width: 1.2; }
+.signal-backdrop-points { fill: var(--backdrop-point); }
+.signal-backdrop-pulse {
+    stroke: var(--backdrop-pulse);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-dasharray: 3.5 96.5;
+    animation: ambient-signal 15s linear -4s infinite;
+}
 
 .signal-intro h1 {
     margin: 1.4rem 0 1.7rem;
@@ -117,7 +119,7 @@
     3%, 18% { opacity: 1; }
     22%, 100% { opacity: 0; stroke-dashoffset: 0; }
 }
-[data-motion=paused] :is(.signal-backdrop-packets use, .integration-map-packets use) { animation-play-state: paused; }
+[data-motion=paused] :is(.signal-backdrop-pulse, .integration-map-packets use) { animation-play-state: paused; }
 
 .integration-map-nodes {
     display: grid;
@@ -210,5 +212,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .signal-backdrop-packets, .integration-map-packets { display: none; }
+    .signal-backdrop-pulse, .integration-map-packets { display: none; }
 }

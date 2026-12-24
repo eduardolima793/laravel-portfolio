@@ -1,14 +1,17 @@
-<svg class="signal-backdrop" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<svg class="signal-backdrop" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true" focusable="false">
     <defs>
-        <pattern id="signal-background-grid" width="34" height="34" patternUnits="userSpaceOnUse">
-            <circle cx="2" cy="2" r="1"/>
-        </pattern>
-        <path id="signal-background-top" d="M-100 10C220 17 319 243 625 237S1178 12 1540 190" pathLength="100"/>
-        <path id="signal-background-center" d="M-100 370C260 169 494 480 770 495S1183 315 1540 380" pathLength="100"/>
-        <path id="signal-background-bottom" d="M-100 660C214 490 465 718 776 710S1186 515 1540 630" pathLength="100"/>
-        <path id="signal-background-edge" d="M-100 875C209 961 360 795 665 815S1158 987 1540 790" pathLength="100"/>
+        <path id="signal-background-loop" pathLength="100" vector-effect="non-scaling-stroke"
+            d="M174 640C75 515 119 229 335 190S548 204 732 146S1058 79 1210 214S1399 545 1194 650S985 622 813 704S426 840 265 747C223 723 199 672 174 640Z"/>
     </defs>
-    <rect width="1440" height="900" fill="url(#signal-background-grid)"/>
-    <g class="signal-backdrop-cables"><use href="#signal-background-top"/><use href="#signal-background-center"/><use href="#signal-background-bottom"/><use href="#signal-background-edge"/></g>
-    <g class="signal-backdrop-packets"><use href="#signal-background-top"/><use href="#signal-background-center"/><use href="#signal-background-bottom"/><use href="#signal-background-edge"/></g>
+    <use class="signal-backdrop-track" href="#signal-background-loop"/>
+    <g class="signal-backdrop-points">
+        <circle cx="174" cy="640" r="3.3"/>
+        <circle cx="335" cy="190" r="3.3"/>
+        <circle cx="732" cy="146" r="3.3"/>
+        <circle cx="1210" cy="214" r="3.3"/>
+        <circle cx="1194" cy="650" r="3.3"/>
+        <circle cx="813" cy="704" r="3.3"/>
+        <circle cx="265" cy="747" r="3.3"/>
+    </g>
+    <use class="signal-backdrop-pulse" href="#signal-background-loop"/>
 </svg>

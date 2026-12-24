@@ -43,6 +43,23 @@ html[data-theme=light] { color-scheme: light; }
     --signal-line: #b5c8db;
     background: radial-gradient(ellipse at 74% -7%, #d7edff 0, transparent 47%), var(--signal-surface);
 }
+[data-theme=light] .integration-map {
+    background: radial-gradient(ellipse at 50% 54%, #e8f4fa88, transparent 74%),
+        radial-gradient(#8daeca72 .65px, transparent .65px) 0 0 / 14px 14px,
+        #fff;
+    border-color: #9ab5cf;
+    box-shadow: 0 22px 54px #2b527325, inset 0 0 0 4px #fff;
+    color: #1b3854;
+}
+[data-theme=light] .integration-map-cables { stroke: #668aa9; }
+[data-theme=light] .integration-map-packets { stroke: #037f87; }
+[data-theme=light] .integration-map-packets use { filter: drop-shadow(0 0 3px #45c5ba); }
+[data-theme=light] .integration-map-packets use:nth-child(5),
+[data-theme=light] .integration-map-packets use:nth-child(7) { stroke: #346ebe; }
+[data-theme=light] .integration-node { color: #1a3851; background: #fff; border-color: #89a9c5; box-shadow: 0 5px 16px #486e942c; }
+[data-theme=light] .integration-node-mark { background: #d3eef0; border-color: #3e8997; box-shadow: none; }
+[data-theme=light] [data-node=event] .integration-node { color: #0c5255; background: #e2f6f1; border-color: #5aa49c; }
+[data-theme=light] :is([data-node=crm], [data-node=data]) .integration-node { background: #eef6ff; border-color: #739cbd; }
 [data-theme=light] .signal-project, [data-theme=light] .signal-project:hover, [data-theme=light] .signal-project:focus-within { background: radial-gradient(ellipse at 95% 0, #e0edf9, transparent 80%), var(--signal-panel); }
 [data-theme=light] .signal-project li { border-color: #a3bad0; color: #304c69; }
 [data-theme=light] .home-shell .mobile nav { background: #e9f1fb; }

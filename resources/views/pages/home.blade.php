@@ -47,4 +47,8 @@
             @endforeach
         </div>
     </section>
+
+    <div class="signal-contact">
+        <a class="signal-contact-link" href="{{ route('contact', app()->getLocale()) }}">{{ __('site.talk') }} <x-arrow/></a>
+    </div>
 </x-layout>

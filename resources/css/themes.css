@@ -1,5 +1,5 @@
 html[data-theme=dark] { color-scheme: dark; }
-html[data-theme=light] { color-scheme: light; }
+html[data-theme=light] { color-scheme: light; --site-light-surface: #f7fafc; }
 
 .site-actions { display: flex; align-items: center; gap: clamp(.55rem, 1.8vw, 1.35rem); }
 .theme-toggle, .motion-toggle {
@@ -35,20 +35,17 @@ html[data-theme=light] { color-scheme: light; }
 [data-theme=dark] :focus-visible { outline-color: #91eee0; }
 
 [data-theme=light] .home-shell {
-    --signal-surface: #eef4fa;
+    --signal-surface: var(--site-light-surface);
     --signal-panel: #f7fbff;
     --signal-text: #14243a;
     --signal-muted: #405772;
     --signal-accent: #056871;
     --signal-line: #b5c8db;
-    background: radial-gradient(ellipse at 74% -7%, #d7edff 0, transparent 47%), var(--signal-surface);
 }
+[data-theme=light] .site-shell, [data-theme=light] .site-shell .mobile nav { background: var(--site-light-surface); }
 [data-theme=light] .integration-map {
-    background: radial-gradient(ellipse at 50% 54%, #e8f4fa88, transparent 74%),
-        radial-gradient(#8daeca72 .65px, transparent .65px) 0 0 / 14px 14px,
-        #fff;
     border-color: #9ab5cf;
-    box-shadow: 0 22px 54px #2b527325, inset 0 0 0 4px #fff;
+    box-shadow: 0 12px 32px #2b52731c;
     color: #1b3854;
 }
 [data-theme=light] .integration-map-cables { stroke: #668aa9; }
@@ -62,10 +59,10 @@ html[data-theme=light] { color-scheme: light; }
 [data-theme=light] :is([data-node=crm], [data-node=data]) .integration-node { background: #eef6ff; border-color: #739cbd; }
 [data-theme=light] .signal-project, [data-theme=light] .signal-project:hover, [data-theme=light] .signal-project:focus-within { background: radial-gradient(ellipse at 95% 0, #e0edf9, transparent 80%), var(--signal-panel); }
 [data-theme=light] .signal-project li { border-color: #a3bad0; color: #304c69; }
-[data-theme=light] .home-shell .mobile nav { background: #e9f1fb; }
 [data-theme=light] .home-shell .mobile nav a { border-color: #b5c8db; }
+[data-theme=light] .signal-contact-link { color: #fff; }
 
 @media (max-width: 440px) {
     .site-actions { gap: .45rem; }
-    .theme-toggle, .motion-toggle { width: 2rem; height: 2rem; }
+    .theme-toggle, .motion-toggle { width: 2.5rem; height: 2.5rem; }
 }

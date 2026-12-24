@@ -12,18 +12,18 @@
     $paths = [
         'M110 45H330',
         'M330 45H550',
-        'M550 45V112Q550 135 527 135H330',
+        'M550 45V127Q550 135 542 135H330',
         'M330 135V225',
-        'M330 225V270H126Q110 270 110 286V315',
+        'M330 225V270H118Q110 270 110 278V315',
         'M330 225V315',
-        'M330 225V270H534Q550 270 550 286V315',
+        'M330 225V270H542Q550 270 550 278V315',
     ];
 @endphp
 <figure class="integration-map" role="img" aria-label="{{ __('automation.map_description') }}">
     <svg class="integration-map-lines" viewBox="0 0 660 360" preserveAspectRatio="none" aria-hidden="true">
         <defs>
             @foreach($paths as $path)
-                <path id="integration-edge-{{ $loop->index }}" d="{{ $path }}" pathLength="100"/>
+                <path id="integration-edge-{{ $loop->index }}" d="{{ $path }}" pathLength="100" vector-effect="non-scaling-stroke"/>
             @endforeach
         </defs>
         <g class="integration-map-cables">

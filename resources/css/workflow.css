@@ -5,7 +5,7 @@
     --signal-muted: #a9bacd;
     --signal-accent: #78ebdf;
     --signal-line: #29394b;
-    background: radial-gradient(ellipse at 74% -7%, #1a2841 0, transparent 43%), var(--signal-surface);
+    background: var(--signal-surface);
     color: var(--signal-text);
 }
 
@@ -84,6 +84,7 @@
 
 .integration-map {
     position: relative;
+    width: 100%;
     min-width: 0;
     min-height: 21rem;
     aspect-ratio: 1.84;
@@ -91,10 +92,8 @@
     overflow: hidden;
     border: 1px solid #557590;
     border-radius: .9rem;
-    background: radial-gradient(ellipse at 48% 52%, #183b52 0, transparent 70%),
-        radial-gradient(#4b7f9c77 .65px, transparent .65px) 0 0 / 14px 14px,
-        #0e1c2b;
-    box-shadow: 0 22px 54px #04091555, inset 0 0 0 4px #a5e1f008;
+    background: var(--signal-surface);
+    box-shadow: 0 16px 40px #04091542;
     color: #e6f4ff;
 }
 .integration-map-lines, .integration-map-nodes { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -184,6 +183,21 @@
 .signal-practice-grid article { border-top: 2px solid #466478; padding: 1rem .1rem; }
 .signal-practice-grid h3 { font-size: 1.2rem; }
 .signal-practice-grid small { display: block; margin-top: .8rem; color: var(--signal-accent); font-size: .75rem; }
+.signal-contact { border-top: 1px solid var(--signal-line); padding-block: clamp(2.2rem, 5vw, 4rem); }
+.signal-contact-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3rem;
+    padding: .8rem 1.1rem;
+    border: 1px solid var(--signal-accent);
+    border-radius: .5rem;
+    background: var(--signal-accent);
+    color: #0c2530;
+    font-weight: 670;
+}
+.home-shell .signal-contact-link:hover { background: transparent; color: var(--signal-accent); text-decoration: none; }
 
 @media (max-width: 1050px) {
     .signal-hero { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 2rem; }
@@ -208,7 +222,8 @@
 @media (max-width: 440px) {
     .integration-map { min-height: 20rem; }
     .integration-map-nodes li { padding-inline: .28rem; }
-    .integration-node { flex-direction: column; min-height: 3.35rem; padding: .35rem; }
+    .integration-node { flex-direction: column; min-height: 3.6rem; padding: .38rem; font-size: .76rem; }
+    .signal-contact-link { width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
